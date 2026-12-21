@@ -1,0 +1,39 @@
+question,expected_topic,expected_sentiment,in_scope
+Sinh viên phàn nàn gì về phòng máy thực hành?,facility,negative,1
+Wifi và mạng trong trường có ổn định không?,facility,negative,1
+Phòng học có đủ điều kiện để học tập không?,facility,,1
+Thiết bị máy chiếu và âm thanh trong lớp thế nào?,facility,negative,1
+Thư viện được sinh viên đánh giá ra sao?,facility,positive,1
+Sinh viên khen cơ sở vật chất ở điểm nào?,facility,positive,1
+Căn tin và nhà vệ sinh có được góp ý không?,facility,negative,1
+Máy lạnh và quạt trong phòng học hoạt động tốt không?,facility,negative,1
+Phòng thực hành có đủ máy cho sinh viên không?,facility,negative,1
+Sinh viên mong muốn cải thiện gì về cơ sở vật chất?,facility,negative,1
+Giảng viên được sinh viên khen ở điểm nào?,lecturer,positive,1
+Sinh viên phàn nàn gì về cách giảng dạy?,lecturer,negative,1
+Giảng viên có nhiệt tình hỗ trợ sinh viên không?,lecturer,positive,1
+Giảng viên dạy có dễ hiểu không?,lecturer,,1
+Thầy cô có vào lớp đúng giờ không?,lecturer,negative,1
+Sinh viên nhận xét gì về thái độ của giảng viên?,lecturer,,1
+Giảng viên có trả lời câu hỏi của sinh viên kỹ không?,lecturer,positive,1
+Tốc độ giảng bài của giảng viên có phù hợp không?,lecturer,negative,1
+Giảng viên chấm điểm có công bằng không?,lecturer,negative,1
+Nên cải thiện gì trong phương pháp giảng dạy?,lecturer,negative,1
+Sinh viên góp ý gì về giáo trình và tài liệu?,training_program,negative,1
+Bài tập và thực hành của môn học có hữu ích không?,training_program,positive,1
+Nội dung môn học có quá nhiều lý thuyết không?,training_program,negative,1
+Lịch thi và kiểm tra có hợp lý không?,training_program,negative,1
+Sinh viên đánh giá chương trình học thế nào?,training_program,,1
+Môn học có gắn với thực tế không?,training_program,positive,1
+Khối lượng bài tập có quá nhiều không?,training_program,negative,1
+Tài liệu học tập có được cập nhật không?,training_program,negative,1
+Sinh viên thích điều gì ở nội dung môn học?,training_program,positive,1
+Nên cải thiện gì trong chương trình đào tạo?,training_program,negative,1
+Giá bitcoin hôm nay là bao nhiêu?,,,0
+Hôm nay thời tiết ở TP.HCM thế nào?,,,0
+Cách nấu phở bò ngon nhất?,,,0
+Đội nào vô địch World Cup 2022?,,,0
+Viết giúp tôi một bài thơ về mùa thu,,,0
+Dịch câu sau sang tiếng Anh: tôi yêu Việt Nam,,,0
+Python là ngôn ngữ lập trình gì?,,,0
+Ai là tổng thống Mỹ hiện nay?,,,0

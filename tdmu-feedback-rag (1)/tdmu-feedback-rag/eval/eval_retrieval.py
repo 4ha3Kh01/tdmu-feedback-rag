@@ -1,0 +1,36 @@
+"""Precision@k và Hit@k: so sánh embedder x k.
+Chạy: python -m eval.eval_retrieval [embedder1,embedder2]   (mặc định hash,e5)
+Một đoạn truy hồi được coi là liên quan nếu nhãn chủ đề (và cảm xúc, nếu có) khớp nhãn kỳ vọng của câu hỏi."""
+import sys
+import pandas as pd
+from src.config import ROOT
+from src.ingestion import index
+from src.rag import store
+
+
+def main(embedders, ks=(3, 5)):
+    q = pd.read_csv(ROOT / 'eval' / 'questions.csv')
+    q = q[q['in_scope'] == 1]
+    rows = []
+    for emb in embedders:
+        try:
+            index.main(emb)                                   # nạp kho nếu chưa có
+            for k in ks:
+                prec, hit = [], []
+                for r in q.itertuples():
+                    hits = store.search(r.question, k, embedder=emb)
+                    rel = [h['topic'] == r.expected_topic and (pd.isna(r.expected_sentiment) or h['sentiment'] == r.expected_sentiment)
+                           for h in hits]
+                    prec.append(sum(rel) / k)
+                    hit.append(any(rel))
+                rows.append({'embedder': emb, 'k': k, 'n_questions': len(q),
+                             'precision_at_k': sum(prec) / len(prec), 'hit_at_k': sum(hit) / len(hit)})
+        except Exception as e:
+            print('Bỏ qua embedder', emb, ':', e)
+    out = pd.DataFrame(rows).round(3)
+    out.to_csv(ROOT / 'eval' / 'results' / 'retrieval.csv', index=False)
+    print(out.to_string(index=False))
+
+
+if __name__ == '__main__':
+    main(sys.argv[1].split(',') if len(sys.argv) > 1 else ['hash', 'e5'])
