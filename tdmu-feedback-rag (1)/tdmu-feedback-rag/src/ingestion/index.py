@@ -1,17 +1,65 @@
-"""Nạp CSV vào ChromaDB. Chạy: python -m src.ingestion.index [embedder] [đường_dẫn_csv]"""
+"""Nạp CSV (lược đồ cũ hoặc lược đồ Base44 EduThinks) vào ChromaDB và SQLite.
+Chạy: python -m src.ingestion.index [embedder] [đường_dẫn_csv]
+"""
 import sys
 import pandas as pd
-from src.config import data_csv
+from src.config import data_csv, ALL_TOPICS, SENTS
 from src.rag import store
+from src.sentiment.classify import anonymize_text, classify_local_base44
+
+
+def normalize_dataframe(df):
+    """Chuẩn hóa DataFrame từ cả định dạng UIT-VSFC cũ lẫn CSV Base44 EduThinks."""
+    out = pd.DataFrame()
+    if 'content' in df.columns and 'text' not in df.columns:
+        out['text'] = df['content'].fillna('').astype(str)
+    else:
+        out['text'] = df['text'].fillna('').astype(str)
+
+    if 'feedback_id' in df.columns and 'id' not in df.columns:
+        out['id'] = df['feedback_id'].fillna('').astype(str)
+    elif 'id' in df.columns:
+        out['id'] = df['id'].fillna('').astype(str)
+    else:
+        out['id'] = [f'row_{i:05d}' for i in range(len(df))]
+
+    out['sentiment'] = df['sentiment'].fillna('').astype(str) if 'sentiment' in df.columns else ''
+    out['topic'] = df['topic'].fillna('').astype(str) if 'topic' in df.columns else ''
+    out['source'] = df['source'].fillna('user').astype(str) if 'source' in df.columns else 'user'
+
+    for col, default in [
+        ('course_id', ''),
+        ('course_name', ''),
+        ('semester', ''),
+        ('aspect', ''),
+        ('anonymized', 'yes'),
+        ('created_at', ''),
+    ]:
+        out[col] = df[col].fillna(default).astype(str) if col in df.columns else default
+
+    out = out[out['text'].str.split().str.len() >= 3].copy()
+    records = []
+    for row in out.to_dict('records'):
+        cleaned, _, _ = anonymize_text(row['text'])
+        row['text'] = cleaned
+        if row['sentiment'] not in SENTS or row['topic'] not in ALL_TOPICS:
+            auto_sent, auto_topic = classify_local_base44(cleaned)
+            if row['sentiment'] not in SENTS:
+                row['sentiment'] = auto_sent
+            if row['topic'] not in ALL_TOPICS:
+                row['topic'] = auto_topic
+        if not row['id']:
+            row['id'] = f'row_{len(records):05d}'
+        if not row['created_at']:
+            row.pop('created_at', None)
+        records.append(row)
+    return records
 
 
 def main(embedder=None, path=None):
     path = path or data_csv()
     df = pd.read_csv(path)
-    df = df[df['text'].astype(str).str.split().str.len() >= 3]
-    if 'source' not in df:
-        df['source'] = 'user'
-    rows = df.to_dict('records')
+    rows = normalize_dataframe(df)
     store.upsert_many(rows, embedder=embedder)
     print('Đã nạp', store.count(embedder), 'ý kiến từ', path)
 

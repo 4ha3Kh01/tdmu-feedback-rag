@@ -4,7 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>EduThinks</title>
+  <meta name="description" content="EduThinks — Nền tảng phân tích phản hồi người học, hỏi đáp RAG có dẫn chứng và khuyến nghị học tập đồng bộ với Base44.">
+  <title>EduThinks — Phân tích phản hồi học thuật</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23162b66'/%3E%3Cpath d='M7 22l3-12h4l-3 12H7zm7 0l3-12h4l-3 12h-4zm7 0l2-8h3l-2 8h-3z' fill='%23ffffff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
   <script src="/app.js" defer></script>
 </head>
@@ -12,14 +17,28 @@
 <a class="skip" href="#main">Bỏ qua thanh điều hướng</a>
 
 <header class="top">
-  <a class="brand" href="#/tong-quan">EduThinks</a>
-  <nav aria-label="Chính">
-    <a href="#/tong-quan" data-route="tong-quan">Tổng quan</a>
-    <a href="#/hoi-ai" data-route="hoi-ai">Hỏi đáp</a>
-    <a href="#/khuyen-nghi" data-route="khuyen-nghi">Khuyến nghị</a>
-    <a href="#/khao-sat" data-route="khao-sat">Khảo sát</a>
-  </nav>
-  <p id="status" class="status" role="status"></p>
+  <div class="top-inner">
+    <a class="brand" href="#/tong-quan" aria-label="EduThinks trang chủ">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3L2 8l10 5 10-5-10-5z"></path>
+          <path d="M6 10.5v5.5c0 1.8 2.7 3 6 3s6-1.2 6-3v-5.5"></path>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">EduThinks</span>
+        <span class="brand-sub">Insights &amp; RAG</span>
+      </span>
+    </a>
+    <nav aria-label="Chính">
+      <a href="#/tong-quan" data-route="tong-quan">Tổng quan</a>
+      <a href="#/hoi-ai" data-route="hoi-ai">Hỏi đáp</a>
+      <a href="#/khuyen-nghi" data-route="khuyen-nghi">Khuyến nghị</a>
+      <a href="#/khao-sat" data-route="khao-sat">Khảo sát</a>
+      <a href="#/du-lieu" data-route="du-lieu">Dữ liệu</a>
+    </nav>
+    <p id="status" class="status" role="status"></p>
+  </div>
 </header>
 
 <main id="main">
@@ -27,68 +46,122 @@
 
   <!-- Màn 1: Tổng quan -->
   <section id="v-tong-quan" aria-labelledby="h-tong-quan">
-    <h1 id="h-tong-quan" tabindex="-1">Tổng quan ý kiến</h1>
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Báo cáo tổng hợp</p>
+        <h1 id="h-tong-quan" tabindex="-1">Tổng quan ý kiến</h1>
+        <p class="hint">Theo dõi sắc thái cảm xúc và các chủ đề trọng tâm từ phản hồi đã ẩn danh của người học.</p>
+      </div>
+    </div>
 
     <div id="ov-loading" class="skeleton" aria-hidden="true"><span></span><span></span><span></span></div>
     <div id="ov-error" class="state" role="alert" hidden>
       <p></p><button type="button" id="ov-retry">Thử lại</button>
     </div>
     <div id="ov-empty" class="state" hidden>
-      <p>Kho chưa có ý kiến nào. Chạy <code>python -m src.ingestion.index</code> rồi tải lại trang.</p>
+      <p>Kho chưa có ý kiến nào. Chạy <code>python -m src.ingestion.index</code> hoặc nhập CSV ở mục <strong>Dữ liệu</strong>.</p>
     </div>
 
     <div id="ov" hidden>
-      <p class="lead"><span id="n-total" class="big"></span> ý kiến</p>
-      <p id="shares" class="shares"></p>
-      <div id="bar-all" class="bar bar-lg" role="img"><i class="pos"></i><i class="neu"></i><i class="neg"></i></div>
-      <p class="legend" aria-hidden="true"><i class="pos"></i>Tích cực <i class="neu"></i>Trung tính <i class="neg"></i>Tiêu cực</p>
+      <div class="kpi-strip">
+        <div class="kpi-cell">
+          <span class="kpi-label">Tổng số ý kiến</span>
+          <span id="n-total" class="kpi-value">0</span>
+          <span class="kpi-note">Đã lập chỉ mục vector</span>
+        </div>
+        <div class="kpi-cell">
+          <span class="kpi-label">Tỷ lệ tích cực</span>
+          <span id="n-pos-pct" class="kpi-value is-pos">0%</span>
+          <span id="n-pos-sub" class="kpi-note">Trên tổng phản hồi</span>
+        </div>
+        <div class="kpi-cell">
+          <span class="kpi-label">Chủ đề có dữ liệu</span>
+          <span id="n-topics" class="kpi-value is-gold">0</span>
+          <span class="kpi-note">Đồng bộ 6 nhóm Base44</span>
+        </div>
+      </div>
 
-      <h2>Theo chủ đề</h2>
-      <p class="hint">Chọn một chủ đề để hỏi AI về nó.</p>
+      <div class="sentiment-card">
+        <div class="sentiment-top">
+          <p class="sentiment-title">Phân bổ cảm xúc toàn hệ thống</p>
+          <p id="shares" class="shares"></p>
+        </div>
+        <div id="bar-all" class="bar bar-lg" role="img"><i class="pos"></i><i class="neu"></i><i class="neg"></i></div>
+        <p class="legend" aria-hidden="true">
+          <span class="legend-item"><i class="pos"></i>Tích cực</span>
+          <span class="legend-item"><i class="neu"></i>Trung lập</span>
+          <span class="legend-item"><i class="neg"></i>Tiêu cực</span>
+        </p>
+      </div>
+
+      <div class="section-subhead">
+        <h2>Theo chủ đề</h2>
+        <p class="hint">Chọn một chủ đề để hỏi AI chuyên sâu (chuẩn <a href="https://smart-edu-insights.base44.app/" target="_blank" rel="noopener noreferrer">EduThinks Base44</a>).</p>
+      </div>
       <ul id="topics" class="topics"></ul>
     </div>
 
-    <h2>Điểm mạnh và điểm yếu</h2>
-    <button type="button" id="ins-btn" class="primary">Nhờ AI tóm tắt</button>
-    <div id="ins-out" class="insights" aria-live="polite"></div>
+    <div class="insights-card">
+      <div class="insights-head">
+        <div>
+          <p class="eyebrow">Phân tích tự động</p>
+          <h2>Điểm mạnh và điểm yếu</h2>
+        </div>
+        <button type="button" id="ins-btn" class="primary">Nhờ AI tóm tắt</button>
+      </div>
+      <div id="ins-out" class="insights" aria-live="polite"></div>
+    </div>
   </section>
 
-  <!-- Màn 3: Hỏi AI -->
+  <!-- Màn 2: Hỏi AI -->
   <section id="v-hoi-ai" aria-labelledby="h-hoi-ai" hidden>
-    <h1 id="h-hoi-ai" tabindex="-1">Hỏi về ý kiến người học</h1>
-
-    <form id="ask-form" novalidate>
-      <fieldset class="seg">
-        <legend>Chủ đề</legend>
-        <label><input type="radio" name="topic" value="" checked><span>Tất cả</span></label>
-        <label><input type="radio" name="topic" value="lecturer"><span>Giảng viên</span></label>
-        <label><input type="radio" name="topic" value="training_program"><span>Chương trình đào tạo</span></label>
-        <label><input type="radio" name="topic" value="facility"><span>Cơ sở vật chất</span></label>
-        <label><input type="radio" name="topic" value="other"><span>Khác</span></label>
-      </fieldset>
-
-      <fieldset class="quick">
-        <legend>Câu hỏi nhanh</legend>
-        <button type="button" data-q="Điểm yếu chính" data-s="negative">Điểm yếu chính</button>
-        <button type="button" data-q="Điểm mạnh chính" data-s="positive">Điểm mạnh chính</button>
-        <button type="button" data-q="Nên cải thiện điều gì" data-s="negative">Nên cải thiện gì</button>
-      </fieldset>
-
-      <div class="free">
-        <label for="q">Hoặc tự đặt câu hỏi</label>
-        <div class="row">
-          <input id="q" maxlength="500" autocomplete="off" aria-describedby="q-error" placeholder="Ví dụ: Sinh viên phàn nàn gì về phòng máy?">
-          <select id="sent" aria-label="Lọc theo cảm xúc">
-            <option value="">Mọi cảm xúc</option>
-            <option value="positive">Chỉ tích cực</option>
-            <option value="neutral">Chỉ trung tính</option>
-            <option value="negative">Chỉ tiêu cực</option>
-          </select>
-          <button type="submit" class="primary">Hỏi</button>
-        </div>
-        <p id="q-error" class="field-error" role="alert"></p>
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Trợ lý RAG có dẫn chứng</p>
+        <h1 id="h-hoi-ai" tabindex="-1">Hỏi về ý kiến người học</h1>
+        <p class="hint">Mọi câu trả lời đều dựa trên dữ liệu đã truy hồi và đính kèm mã nguồn trích dẫn.</p>
       </div>
-    </form>
+    </div>
+
+    <div class="card">
+      <form id="ask-form" novalidate>
+        <fieldset class="seg">
+          <legend>Chủ đề</legend>
+          <label><input type="radio" name="topic" value="" checked><span>Tất cả</span></label>
+          <label><input type="radio" name="topic" value="course_content"><span>Nội dung học phần</span></label>
+          <label><input type="radio" name="topic" value="teaching_method"><span>Phương pháp giảng dạy</span></label>
+          <label><input type="radio" name="topic" value="learning_materials"><span>Học liệu</span></label>
+          <label><input type="radio" name="topic" value="assessment"><span>Kiểm tra đánh giá</span></label>
+          <label><input type="radio" name="topic" value="facilities"><span>Cơ sở vật chất</span></label>
+          <label><input type="radio" name="topic" value="other"><span>Khác</span></label>
+        </fieldset>
+
+        <fieldset class="quick">
+          <legend>Gợi ý hỏi nhanh</legend>
+          <button type="button" data-q="Điểm yếu chính" data-s="negative">Điểm yếu chính</button>
+          <button type="button" data-q="Điểm mạnh chính" data-s="positive">Điểm mạnh chính</button>
+          <button type="button" data-q="Nên cải thiện điều gì" data-s="negative">Nên cải thiện gì</button>
+        </fieldset>
+
+        <div class="free">
+          <label for="q">Hoặc tự đặt câu hỏi</label>
+          <div class="row">
+            <input id="q" type="text" maxlength="500" autocomplete="off" aria-describedby="q-error" placeholder="Ví dụ: Sinh viên gặp khó khăn gì với học liệu hoặc phòng máy?">
+            <select id="sent" aria-label="Lọc theo cảm xúc">
+              <option value="">Mọi cảm xúc</option>
+              <option value="positive">Chỉ tích cực</option>
+              <option value="neutral">Chỉ trung lập</option>
+              <option value="negative">Chỉ tiêu cực</option>
+            </select>
+            <select id="ask-course" aria-label="Lọc theo học phần">
+              <option value="">Mọi học phần</option>
+            </select>
+            <button type="submit" class="primary">Hỏi</button>
+          </div>
+          <p id="q-error" class="field-error" role="alert"></p>
+        </div>
+      </form>
+    </div>
 
     <div id="result" aria-live="polite" aria-busy="false" hidden>
       <h2>Trả lời</h2>
@@ -105,82 +178,232 @@
     </div>
 
     <details class="add">
-      <summary>Thêm ý kiến mới</summary>
+      <summary>Thêm ý kiến mới vào kho</summary>
       <form id="add-form" novalidate>
-        <label for="add-text">Nội dung ý kiến</label>
-        <textarea id="add-text" rows="2" maxlength="500" placeholder="Chỉ nhập nội dung đã ẩn danh, không ghi tên người hay mã số."></textarea>
-        <p class="hint">Hệ thống tự xác định chủ đề và cảm xúc; nhãn có thể xem lại sau khi thêm.</p>
-        <button type="submit">Phân tích và thêm vào kho</button>
+        <div class="row">
+          <input id="add-course-id" type="text" placeholder="Mã học phần (vd: CS301)">
+          <input id="add-course-name" type="text" placeholder="Tên học phần (tùy chọn)">
+          <input id="add-semester" type="text" placeholder="Học kỳ (vd: HK1 2025-2026)">
+        </div>
+        <label for="add-text" style="display:block; margin-top:.9rem;">Nội dung ý kiến</label>
+        <textarea id="add-text" rows="2" maxlength="500" placeholder="Nhập nội dung phản hồi. Nếu có email/SĐT/MSSV, hãy bật tự động ẩn danh bên dưới."></textarea>
+        <label class="inline-check">
+          <input type="checkbox" id="add-anonymize" checked>
+          <span>Tự động ẩn danh thông tin cá nhân (email, SĐT, liên kết, mã số)</span>
+        </label>
+        <p class="hint">Hệ thống tự xác định chủ đề và cảm xúc; nhãn có thể chỉnh lại sau khi thêm.</p>
+        <button type="submit" class="primary">Phân tích và thêm vào kho</button>
         <p id="add-msg" role="status"></p>
       </form>
     </details>
   </section>
 
-  <!-- Màn khuyến nghị thuộc cùng luồng hỏi đáp -->
+  <!-- Màn 3: Khuyến nghị -->
   <section id="v-khuyen-nghi" aria-labelledby="h-khuyen-nghi" hidden>
-    <h1 id="h-khuyen-nghi" tabindex="-1">Khuyến nghị học tập</h1>
-    <p class="hint">Khuyến nghị được tạo từ ý kiến của cộng đồng người học và kèm nguồn tham chiếu.</p>
-    <label for="rec-topic">Chủ đề</label>
-    <select id="rec-topic">
-      <option value="">Tất cả chủ đề</option>
-      <option value="lecturer">Giảng viên</option>
-      <option value="training_program">Chương trình đào tạo</option>
-      <option value="facility">Cơ sở vật chất</option>
-    </select>
-    <button type="button" id="rec-btn" class="primary">Tạo khuyến nghị</button>
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Cố vấn học tập</p>
+        <h1 id="h-khuyen-nghi" tabindex="-1">Khuyến nghị học tập</h1>
+        <p class="hint">Khuyến nghị được cá nhân hóa từ phản hồi cộng đồng người học và luôn kèm nguồn tham chiếu.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="form-grid">
+        <div>
+          <label for="rec-topic">Chủ đề</label>
+          <select id="rec-topic">
+            <option value="">Tất cả chủ đề</option>
+            <option value="course_content">Nội dung học phần</option>
+            <option value="teaching_method">Phương pháp giảng dạy</option>
+            <option value="learning_materials">Học liệu</option>
+            <option value="assessment">Kiểm tra đánh giá</option>
+            <option value="facilities">Cơ sở vật chất</option>
+            <option value="other">Khác</option>
+          </select>
+        </div>
+        <div>
+          <label for="rec-course">Học phần</label>
+          <select id="rec-course">
+            <option value="">Tất cả học phần</option>
+          </select>
+        </div>
+        <div>
+          <label for="rec-style">Phong cách học ưu tiên</label>
+          <select id="rec-style">
+            <option value="">Không chọn</option>
+            <option value="ví dụ có lời giải trước, sau đó tự làm bài tập">Học qua ví dụ có lời giải</option>
+            <option value="thực hành theo dự án nhỏ">Học qua dự án nhỏ</option>
+            <option value="học theo nhóm và thảo luận">Học nhóm, thảo luận</option>
+            <option value="xem lại lý thuyết rồi làm bài tập theo từng bước">Lý thuyết rồi luyện từng bước</option>
+          </select>
+        </div>
+      </div>
+      <button type="button" id="rec-btn" class="primary">Tạo khuyến nghị</button>
+    </div>
+
     <div id="rec-out" class="state" aria-live="polite" hidden></div>
   </section>
 
-  <!-- Màn khảo sát người dùng -->
+  <!-- Màn 4: Khảo sát người dùng -->
   <section id="v-khao-sat" aria-labelledby="h-khao-sat" hidden>
-    <h1 id="h-khao-sat" tabindex="-1">Khảo sát mức độ hài lòng</h1>
-    <p class="hint">Thang đánh giá: 1 (rất không đồng ý) đến 5 (rất đồng ý).</p>
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Đánh giá trải nghiệm</p>
+        <h1 id="h-khao-sat" tabindex="-1">Khảo sát mức độ hài lòng</h1>
+        <p class="hint">Thang đánh giá từ 1 (rất không đồng ý) đến 5 (rất đồng ý), đồng bộ 5 tiêu chí với EduThinks Base44.</p>
+      </div>
+    </div>
+
     <form id="survey-form" novalidate>
-      <fieldset class="survey-ratings">
-        <legend>Hệ thống giúp ích cho việc xem ý kiến và khuyến nghị học tập</legend>
-        <div class="likert" data-name="usefulness">
-          <label><input type="radio" name="usefulness" value="1">1</label>
-          <label><input type="radio" name="usefulness" value="2">2</label>
-          <label><input type="radio" name="usefulness" value="3">3</label>
-          <label><input type="radio" name="usefulness" value="4">4</label>
-          <label><input type="radio" name="usefulness" value="5">5</label>
-        </div>
-      </fieldset>
-      <fieldset class="survey-ratings">
-        <legend>Giao diện dễ sử dụng</legend>
-        <div class="likert" data-name="ease_of_use">
-          <label><input type="radio" name="ease_of_use" value="1">1</label>
-          <label><input type="radio" name="ease_of_use" value="2">2</label>
-          <label><input type="radio" name="ease_of_use" value="3">3</label>
-          <label><input type="radio" name="ease_of_use" value="4">4</label>
-          <label><input type="radio" name="ease_of_use" value="5">5</label>
-        </div>
-      </fieldset>
-      <fieldset class="survey-ratings">
-        <legend>Tôi tin cậy thông tin và nguồn dẫn chứng của hệ thống</legend>
-        <div class="likert" data-name="trust">
-          <label><input type="radio" name="trust" value="1">1</label>
-          <label><input type="radio" name="trust" value="2">2</label>
-          <label><input type="radio" name="trust" value="3">3</label>
-          <label><input type="radio" name="trust" value="4">4</label>
-          <label><input type="radio" name="trust" value="5">5</label>
-        </div>
-      </fieldset>
-      <label for="survey-comment">Nhận xét bổ sung (không bắt buộc)</label>
-      <textarea id="survey-comment" maxlength="1000" rows="4"></textarea>
-      <button type="submit" class="primary">Gửi khảo sát</button>
-      <p id="survey-msg" role="status" class="field-error"></p>
+      <div class="survey-list">
+        <fieldset class="survey-ratings">
+          <legend>1. Trợ lý và các gợi ý học tập hữu ích với tôi</legend>
+          <div class="likert" data-name="usefulness_score">
+            <label><input type="radio" name="usefulness_score" value="1">1</label>
+            <label><input type="radio" name="usefulness_score" value="2">2</label>
+            <label><input type="radio" name="usefulness_score" value="3">3</label>
+            <label><input type="radio" name="usefulness_score" value="4">4</label>
+            <label><input type="radio" name="usefulness_score" value="5">5</label>
+          </div>
+        </fieldset>
+        <fieldset class="survey-ratings">
+          <legend>2. Tôi thấy hệ thống dễ sử dụng</legend>
+          <div class="likert" data-name="usability_score">
+            <label><input type="radio" name="usability_score" value="1">1</label>
+            <label><input type="radio" name="usability_score" value="2">2</label>
+            <label><input type="radio" name="usability_score" value="3">3</label>
+            <label><input type="radio" name="usability_score" value="4">4</label>
+            <label><input type="radio" name="usability_score" value="5">5</label>
+          </div>
+        </fieldset>
+        <fieldset class="survey-ratings">
+          <legend>3. Tôi cảm thấy câu trả lời của hệ thống đáng tin cậy</legend>
+          <div class="likert" data-name="trust_score">
+            <label><input type="radio" name="trust_score" value="1">1</label>
+            <label><input type="radio" name="trust_score" value="2">2</label>
+            <label><input type="radio" name="trust_score" value="3">3</label>
+            <label><input type="radio" name="trust_score" value="4">4</label>
+            <label><input type="radio" name="trust_score" value="5">5</label>
+          </div>
+        </fieldset>
+        <fieldset class="survey-ratings">
+          <legend>4. Các minh chứng (mã phản hồi, trích đoạn) rõ ràng và dễ kiểm tra</legend>
+          <div class="likert" data-name="evidence_clarity_score">
+            <label><input type="radio" name="evidence_clarity_score" value="1">1</label>
+            <label><input type="radio" name="evidence_clarity_score" value="2">2</label>
+            <label><input type="radio" name="evidence_clarity_score" value="3">3</label>
+            <label><input type="radio" name="evidence_clarity_score" value="4">4</label>
+            <label><input type="radio" name="evidence_clarity_score" value="5">5</label>
+          </div>
+        </fieldset>
+        <fieldset class="survey-ratings">
+          <legend>5. Các gợi ý học tập phù hợp với vấn đề tôi gặp</legend>
+          <div class="likert" data-name="recommendation_relevance_score">
+            <label><input type="radio" name="recommendation_relevance_score" value="1">1</label>
+            <label><input type="radio" name="recommendation_relevance_score" value="2">2</label>
+            <label><input type="radio" name="recommendation_relevance_score" value="3">3</label>
+            <label><input type="radio" name="recommendation_relevance_score" value="4">4</label>
+            <label><input type="radio" name="recommendation_relevance_score" value="5">5</label>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="card">
+        <label for="survey-comment">Nhận xét bổ sung (không bắt buộc)</label>
+        <textarea id="survey-comment" maxlength="1000" rows="4" placeholder="Chia sẻ thêm góp ý để cải thiện hệ thống..."></textarea>
+        <button type="submit" class="primary">Gửi khảo sát</button>
+        <p id="survey-msg" role="status" class="field-error"></p>
+      </div>
     </form>
   </section>
+
+  <!-- Màn 5: Đồng bộ dữ liệu CSV với smart-edu-insights.base44.app -->
+  <section id="v-du-lieu" aria-labelledby="h-du-lieu" hidden>
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Quản trị &amp; Tích hợp</p>
+        <h1 id="h-du-lieu" tabindex="-1">Đồng bộ dữ liệu Base44</h1>
+        <p class="hint">Tương thích hoàn toàn với <a href="https://smart-edu-insights.base44.app/" target="_blank" rel="noopener noreferrer">smart-edu-insights.base44.app</a> qua tệp CSV chuẩn (<code>feedback_id, content, course_id, course_name, semester, created_at, source, sentiment, topic, aspect, anonymized</code>).</p>
+      </div>
+    </div>
+
+    <div class="data-grid">
+      <div class="data-card">
+        <h2>Xuất dữ liệu &amp; tệp mẫu</h2>
+        <p class="hint">Tải về tệp CSV chuẩn UTF-8 để nhập thẳng vào EduThinks Base44 hoặc sao lưu cục bộ.</p>
+        <div class="btn-stack">
+          <a class="btn" href="/api/v1/feedbacks/export"><span>Xuất CSV (chuẩn Base44)</span><span aria-hidden="true">↓</span></a>
+          <a class="btn" href="/api/v1/feedbacks/export?template=1"><span>Tải file CSV mẫu Base44</span><span aria-hidden="true">↓</span></a>
+          <a class="btn" href="/api/v1/feedbacks/export?format=legacy"><span>Xuất CSV (chuẩn cũ)</span><span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+
+      <div class="data-card">
+        <h2>Nhập CSV vào kho</h2>
+        <p class="hint">Hệ thống sẽ tự động ẩn danh thông tin định danh và phân loại các dòng chưa có nhãn.</p>
+        <form id="import-form" novalidate class="import-form-stack">
+          <label for="import-file" class="eyebrow import-file-label">Chọn tệp CSV (UTF-8)</label>
+          <input id="import-file" type="file" accept=".csv,text/csv">
+          <button type="submit" class="primary">Ẩn danh &amp; nhập vào kho</button>
+          <p id="import-msg" role="status" class="import-msg-text"></p>
+        </form>
+      </div>
+    </div>
+
+    <div class="section-subhead">
+      <h2>Trạng thái dịch vụ &amp; RAG</h2>
+      <p class="hint">Cấu hình hiện hành của mô hình AI, bộ nhúng vector và chỉ mục cục bộ.</p>
+    </div>
+    <div id="sys-status" class="status-panel">Đang tải trạng thái...</div>
+  </section>
 </main>
+
+<footer class="foot">
+  <span>EduThinks · Hệ thống phân tích phản hồi học thuật &amp; RAG</span>
+  <span>Đồng bộ lược đồ với <a href="https://smart-edu-insights.base44.app/" target="_blank" rel="noopener noreferrer">smart-edu-insights.base44.app</a></span>
+</footer>
 
 <dialog id="del-dialog" aria-labelledby="del-title">
   <form method="dialog">
     <h2 id="del-title">Xóa ý kiến này?</h2>
-    <p>Ý kiến sẽ bị gỡ khỏi kho dữ liệu và không khôi phục được.</p>
+    <p class="hint">Ý kiến sẽ bị gỡ khỏi kho dữ liệu và không khôi phục được.</p>
     <div class="row end">
       <button value="cancel">Hủy</button>
       <button value="ok" class="danger">Xóa</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="edit-dialog" aria-labelledby="edit-title">
+  <form id="edit-form" method="dialog">
+    <h2 id="edit-title">Chỉnh sửa ý kiến</h2>
+    <label for="edit-text">Nội dung</label>
+    <textarea id="edit-text" rows="3" maxlength="500"></textarea>
+    <div class="form-grid">
+      <div>
+        <label for="edit-topic">Chủ đề</label>
+        <select id="edit-topic">
+          <option value="course_content">Nội dung học phần</option>
+          <option value="teaching_method">Phương pháp giảng dạy</option>
+          <option value="learning_materials">Học liệu</option>
+          <option value="assessment">Kiểm tra đánh giá</option>
+          <option value="facilities">Cơ sở vật chất</option>
+          <option value="other">Khác</option>
+        </select>
+      </div>
+      <div>
+        <label for="edit-sentiment">Cảm xúc</label>
+        <select id="edit-sentiment">
+          <option value="positive">Tích cực</option>
+          <option value="neutral">Trung lập</option>
+          <option value="negative">Tiêu cực</option>
+        </select>
+      </div>
+    </div>
+    <div class="row end">
+      <button type="button" id="edit-cancel">Hủy</button>
+      <button type="submit" class="primary">Lưu thay đổi</button>
     </div>
   </form>
 </dialog>
@@ -191,6 +414,7 @@
       <span class="tname"></span>
       <span class="bar" role="img"><i class="pos"></i><i class="neu"></i><i class="neg"></i></span>
       <span class="tnum"></span>
+      <span class="tarrow" aria-hidden="true">→</span>
     </a>
   </li>
 </template>
@@ -198,7 +422,7 @@
 <template id="t-cite">
   <li>
     <p class="ctext"></p>
-  <p class="cmeta"><span class="dot"></span><span class="cinfo"></span><button type="button" class="link-edit">Sửa</button><button type="button" class="link-del">Xóa</button></p>
+    <p class="cmeta"><span class="dot"></span><span class="cinfo"></span><button type="button" class="link-edit">Sửa</button><button type="button" class="link-del">Xóa</button></p>
   </li>
 </template>
 </body>

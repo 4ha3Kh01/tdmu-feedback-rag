@@ -37,20 +37,35 @@ python -m src.api.app
 ## API
 | Method | Endpoint | Việc |
 |---|---|---|
-| GET | `/api/v1/health` | Trạng thái, số ý kiến, AI bật hay tắt |
-| GET | `/api/v1/analytics/summary?topic=&insights=1` | Thống kê cảm xúc theo chủ đề. Thêm `insights=1` để AI viết điểm mạnh, điểm yếu |
-| POST | `/api/v1/rag/query` | `{question, topic?, sentiment?, top_k?, overview?}` trả về `{answer, refused, citations}` |
-| POST | `/api/v1/feedbacks` | Tự phân loại và thêm ý kiến `{text}` |
+| GET | `/api/v1/health` | Trạng thái, số ý kiến, AI bật hay tắt, thông tin kết nối Base44 |
+| GET | `/api/v1/system/status` | Trạng thái dịch vụ/RAG tương thích với `AiStatusPanel` trên Base44 |
+| GET | `/api/v1/schema` | Từ điển 6 chủ đề, cảm xúc, nguồn, trạng thái xác minh và cột CSV Base44 |
+| GET | `/api/v1/analytics/summary?topic=&course_id=&semester=&insights=1` | Thống kê cảm xúc theo 6 chủ đề Base44 và 4 chủ đề cũ. Thêm `insights=1` để AI viết điểm mạnh, điểm yếu |
+| POST | `/api/v1/rag/query` | `{question|query, topic?, sentiment?, course_id?, semester?, filters?, mode?, history?, conversation_id?, top_k?, overview?}` trả về `{answer, refused, citations, mode}` |
+| POST | `/api/v1/rag/rate` | Đánh giá câu trả lời AI (`up/down/helpful/unhelpful`) |
+| GET/POST/DELETE | `/api/v1/conversations` | Quản lý lịch sử hội thoại trợ lý AI |
+| POST | `/api/v1/feedbacks` | Tự phân loại, tùy chọn `anonymize: true` và thêm ý kiến `{text|content, course_id?, course_name?, semester?, source?, aspect?}` |
+| POST | `/api/v1/feedbacks/anonymize` | Xem trước kết quả ẩn danh email, SĐT, URL, mã định danh |
+| POST | `/api/v1/feedbacks/import` | Nhập CSV theo lược đồ Base44 (`feedback_id,content,course_id,...`) hoặc định dạng cũ |
+| GET | `/api/v1/feedbacks/export` | Xuất CSV chuẩn Base44 (`?template=1` tải file mẫu, `?format=legacy` xuất chuẩn cũ) |
+| POST | `/api/v1/feedbacks/batch-delete` | Xóa hàng loạt `{ids: [...]}` |
 | DELETE | `/api/v1/feedbacks/<id>` | Xóa một ý kiến |
-| PUT | `/api/v1/feedbacks/<id>` | Chỉnh sửa nội dung, chủ đề hoặc cảm xúc |
-| GET | `/api/v1/feedbacks` | Liệt kê ý kiến |
+| PUT | `/api/v1/feedbacks/<id>` | Chỉnh sửa nội dung, chủ đề, cảm xúc, thông tin học phần hoặc trạng thái xác minh |
+| GET | `/api/v1/feedbacks` | Liệt kê và lọc ý kiến (`topic`, `sentiment`, `course_id`, `semester`, `source`, `q`, `sort`) |
+| GET/POST/PUT/DELETE | `/api/v1/courses` | Quản lý danh sách học phần |
 | GET | `/api/v1/admin/history` | Nhật ký thay đổi dữ liệu |
-| POST | `/api/v1/recommendations` | Tạo khuyến nghị học tập có dẫn chứng theo chủ đề |
-| POST | `/api/v1/survey` | Ghi phiếu khảo sát Likert 1-5 |
-| GET | `/api/v1/survey/export` | Xuất dữ liệu khảo sát ra CSV (cần `ADMIN_TOKEN`) |
+| GET/POST/PUT | `/api/v1/recommendations` | Tạo, lưu và cập nhật khuyến nghị học tập theo chủ đề, học phần, phong cách học |
+| GET/POST/PUT | `/api/v1/survey` | Ghi và xem khảo sát (hỗ trợ cả 3 tiêu chí cũ và 5 tiêu chí Base44 EduThinks) |
+| GET | `/api/v1/survey/export` | Xuất dữ liệu khảo sát ra CSV (cần `ADMIN_TOKEN` nếu đã cấu hình) |
 
-Khi `ADMIN_TOKEN` trong `.env` có giá trị, các API tạo/sửa/xóa và nhật ký yêu cầu header `X-Admin-Token`. Chưa cấu hình token thì project chạy ở chế độ demo nội bộ.
-Ý kiến mới được phân loại cảm xúc/chủ đề tự động; có thể chỉnh nhãn thủ công qua API hoặc giao diện.
+## Tích hợp với https://smart-edu-insights.base44.app/
+- CORS mặc định cho phép `https://smart-edu-insights.base44.app` (chỉnh trong `CORS_ORIGINS` của `.env`, xem `.env.example`).
+- Ánh xạ hai chiều giữa 4 nhãn cũ UIT-VSFC (`lecturer`, `training_program`, `facility`, `other`) và 6 chủ đề Base44 (`course_content`, `teaching_method`, `learning_materials`, `assessment`, `facilities`, `other`).
+- Trang web Base44 chạy độc lập phía server functions sau màn hình đăng nhập nên không tự động gọi `127.0.0.1:5000`; để đồng bộ dữ liệu ngay lập tức, dùng nút **Xuất CSV (chuẩn Base44)** / **Nhập CSV** ở mục **Dữ liệu**, hoặc triển khai backend Flask ra URL HTTPS public rồi cấu hình Base44 gọi API này.
+- Lưu ý: nếu thư mục `chroma_db` cũ gây lỗi `KeyError: '_type'` do lệch phiên bản ChromaDB, hãy xóa `chroma_db` rồi chạy `python -m src.ingestion.index`.
+
+Khi `ADMIN_TOKEN` trong `.env` có giá trị, các API tạo/sửa/xóa và nhật ký yêu cầu header `X-Admin-Token` (hoặc `Authorization: Bearer <token>`). Chưa cấu hình token thì project chạy ở chế độ demo nội bộ.
+Ý kiến mới được phân loại cảm xúc/chủ đề tự động (hỗ trợ Anthropic, Gemini, Groq, Ollama và fallback offline); có thể chỉnh nhãn thủ công qua API hoặc giao diện.
 
 Với `overview: true` (dùng cho ba câu hỏi nhanh), hệ thống lấy mẫu ý kiến theo chủ đề và cảm xúc thay vì tìm theo nội dung câu hỏi. Lỗi từ AI trả về mã 502 với một thông báo ngắn.
 
