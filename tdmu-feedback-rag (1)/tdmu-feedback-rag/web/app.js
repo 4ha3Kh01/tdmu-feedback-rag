@@ -443,6 +443,15 @@ $('#import-form')?.addEventListener('submit', async (e) => {
   }
 });
 
+document.querySelectorAll('[data-route]').forEach((a) => {
+  a.addEventListener('click', (e) => {
+    e.preventDefault();
+    const target = '#/' + a.dataset.route;
+    if (location.hash !== target) location.hash = target;
+    else route();
+  });
+});
+
 window.addEventListener('hashchange', route);
 route();
 loadOverview();
