@@ -6,7 +6,7 @@
 Yêu cầu Python 3.12 (khuyến nghị); Python 3.15 chưa tương thích với dependency `hnswlib` của ChromaDB.
 
 ### Windows
-```powershell
+```powershellx
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
