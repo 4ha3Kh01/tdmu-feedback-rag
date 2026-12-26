@@ -28,6 +28,7 @@ def main(embedders, ks=(3, 5)):
         except Exception as e:
             print('Bỏ qua embedder', emb, ':', e)
     out = pd.DataFrame(rows).round(3)
+    (ROOT / 'eval' / 'results').mkdir(parents=True, exist_ok=True)
     out.to_csv(ROOT / 'eval' / 'results' / 'retrieval.csv', index=False)
     print(out.to_string(index=False))
 

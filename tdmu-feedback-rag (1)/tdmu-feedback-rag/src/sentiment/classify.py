@@ -1,5 +1,6 @@
 import json
 import re
+import unicodedata
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from src.config import SENTS, ALL_TOPICS, AI_API_CONFIGURED, ollama_available, to_base44_topic
@@ -66,54 +67,74 @@ _BASE44_TOPIC_RULES = {
     'course_content': ('chương trình', 'học phần', 'môn học', 'nội dung', 'kiến thức', 'lý thuyết', 'thực hành', 'bài tập', 'lộ trình', 'tín chỉ'),
 }
 
+_NEGATIVE = (
+    'khó', 'khó khăn', 'khó hiểu', 'tệ', 'kém', 'thiếu', 'chậm', 'trễ', 'muộn', 'ồn', 'nóng', 'mờ', 'cũ',
+    'hỏng', 'lỗi', 'lỗi thời', 'chập chờn', 'bất tiện', 'áp lực', 'phàn nàn', 'nhàm chán',
+    'quá nhanh', 'quá nhiều', 'quá tải', 'dồn', 'ít hướng dẫn', 'ít tương tác',
+    'không hoạt động', 'cần cập nhật', 'cần cải thiện',
+)
+_POSITIVE = (
+    'tốt', 'hay', 'dễ', 'dễ hiểu', 'thích', 'nhiệt tình', 'tận tâm', 'hài lòng', 'tích cực',
+    'rõ ràng', 'hữu ích', 'hợp lý', 'đầy đủ', 'cập nhật', 'ổn định', 'thân thiện', 'vui',
+    'yên tĩnh', 'mới', 'hiểu bài',
+)
+# Từ phủ định đảo cực của từ cảm xúc đứng sau nó (tối đa 3 từ).
+_NEGATORS = ('không', 'chưa', 'chẳng', 'chả')
+_LEXICON = {tuple(w.split()): -1 for w in _NEGATIVE}
+_LEXICON.update({tuple(w.split()): 1 for w in _POSITIVE})
+_MAX_PHRASE = max(len(k) for k in _LEXICON)
+
+
+def _normalize(text):
+    """Gộp dấu tiếng Việt về một dạng (NFC) và viết thường."""
+    return unicodedata.normalize('NFC', str(text)).lower()
+
+def _has_word(text, phrase):
+    """Khớp nguyên từ: 'cô' không khớp 'công'."""
+    return re.search(r'(?<!\w)' + re.escape(phrase) + r'(?!\w)', text) is not None
+
+def _match(words, i):
+    """Cụm dài nhất trong từ điển bắt đầu tại vị trí i, trả về (độ dài, cực)."""
+    for n in range(_MAX_PHRASE, 0, -1):
+        key = tuple(words[i:i + n])
+        if len(key) == n and key in _LEXICON:
+            return n, _LEXICON[key]
+    return 0, 0
 
 def _detect_sentiment(text):
-    negative_phrases = (
-        'chưa rõ ràng', 'không rõ ràng', 'chưa tốt', 'không tốt', 'không hay',
-        'không dễ hiểu', 'chưa dễ hiểu', 'không thích', 'chưa hài lòng',
-        'không hài lòng', 'không hữu ích', 'chưa hợp lý', 'không đầy đủ',
-        'không cập nhật', 'chưa nhiệt tình', 'không nhiệt tình', 'khó hiểu',
-        'quá nhanh', 'lỗi thời', 'khó khăn',
-    )
-    negative_words = (
-        'chậm', 'khó', 'tệ', 'không', 'thiếu', 'nhiều', 'kém', 'bất tiện',
-        'chưa', 'phàn nàn', 'trễ', 'ồn', 'áp lực',
-    )
-    positive_words = (
-        'tốt', 'hay', 'dễ', 'hiểu', 'thích', 'nhiệt tình', 'hài lòng',
-        'tích cực', 'rõ ràng', 'hữu ích', 'tận tâm', 'hợp lý', 'đầy đủ', 'cập nhật',
-    )
-    neg = 0
-    cleaned = text
-    for phrase in negative_phrases:
-        if phrase in cleaned:
-            neg += 2
-            cleaned = cleaned.replace(phrase, ' ')
-    neg += sum(1 for word in negative_words if word in cleaned)
-    pos = sum(1 for word in positive_words if word in cleaned)
-    return 'positive' if pos > neg else 'negative' if neg > pos else 'neutral'
+    score = 0
+    # Phủ định không được lan qua dấu câu hoặc chữ 'nhưng'.
+    for clause in re.split(r'[.,;!?]|\bnhưng\b', _normalize(text)):
+        words = re.findall(r'\w+', clause)
+        i = 0
+        while i < len(words):
+            n, polarity = _match(words, i)
+            if not n:
+                i += 1
+                continue
+            # 'hay trễ', 'hay quên': 'hay' nghĩa là 'thường', không phải lời khen.
+            if words[i] == 'hay' and any(_match(words, j)[1] < 0 for j in range(i + 1, min(i + 4, len(words)))):
+                i += 1
+                continue
+            if any(w in _NEGATORS for w in words[max(i - 3, 0):i]):
+                polarity = -polarity
+            score += polarity
+            i += n
+    return 'positive' if score > 0 else 'negative' if score < 0 else 'neutral'
 
+def _classify_by_rules(text, rules):
+    lowered = _normalize(text)
+    scores = {topic: sum(_has_word(lowered, w) for w in words) for topic, words in rules.items()}
+    topic = max(scores, key=scores.get) if max(scores.values()) else 'other'
+    return [_detect_sentiment(lowered), topic]
 
 def classify_local(text):
     """Phân loại offline trả về [sentiment, topic] theo bộ nhãn UIT-VSFC cũ."""
-    lowered = text.lower()
-    topic_scores = {
-        topic: sum(1 for word in words if word in lowered)
-        for topic, words in _TOPIC_RULES.items()
-    }
-    topic = max(topic_scores, key=topic_scores.get) if max(topic_scores.values()) else 'other'
-    return [_detect_sentiment(lowered), topic]
-
+    return _classify_by_rules(text, _TOPIC_RULES)
 
 def classify_local_base44(text):
     """Phân loại offline trả về [sentiment, topic] theo 6 chủ đề của Base44 EduThinks."""
-    lowered = text.lower()
-    topic_scores = {
-        topic: sum(1 for word in words if word in lowered)
-        for topic, words in _BASE44_TOPIC_RULES.items()
-    }
-    topic = max(topic_scores, key=topic_scores.get) if max(topic_scores.values()) else 'other'
-    return [_detect_sentiment(lowered), topic]
+    return _classify_by_rules(text, _BASE44_TOPIC_RULES)
 
 
 def classify_one(text, schema='base44'):

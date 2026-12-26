@@ -3,6 +3,7 @@ Chạy: python -m src.ingestion.index [embedder] [đường_dẫn_csv]
 """
 import sys
 import pandas as pd
+from src import database
 from src.config import data_csv, ALL_TOPICS, SENTS
 from src.rag import store
 from src.sentiment.classify import anonymize_text, classify_local_base44
@@ -55,11 +56,17 @@ def normalize_dataframe(df):
         records.append(row)
     return records
 
+def keep_user_changes(rows):
+    """Dữ liệu người dùng trong SQLite được ưu tiên hơn CSV; ý kiến đã xóa không nạp lại."""
+    edited, deleted = database.user_changes()
+    merged = {r['id']: r for r in rows if r['id'] not in deleted}
+    merged.update({r['id']: r for r in edited})
+    return list(merged.values())
 
 def main(embedder=None, path=None):
     path = path or data_csv()
     df = pd.read_csv(path)
-    rows = normalize_dataframe(df)
+    rows = keep_user_changes(normalize_dataframe(df))
     store.upsert_many(rows, embedder=embedder)
     print('Đã nạp', store.count(embedder), 'ý kiến từ', path)
 
