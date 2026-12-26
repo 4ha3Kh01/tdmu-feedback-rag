@@ -462,7 +462,7 @@ def recommendations():
         logging.exception('Error generating recommendation')
         return bad('Không thể tạo khuyến nghị lúc này, vui lòng thử lại.', 502)
 
-    if b.get('save', True):
+    if b.get('save', True) and not res.get('refused'):
         saved = database.save_recommendation(
             res['answer'],
             citations=res.get('citations'),

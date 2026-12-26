@@ -240,6 +240,19 @@ def all_feedbacks():
     rows = connect().execute('SELECT * FROM feedback ORDER BY created_at DESC, id ASC').fetchall()
     return [dict(row) for row in rows]
 
+def user_changes():
+    """Trả về (bản ghi do người dùng thêm/sửa/nhập, tập ID đã bị xóa)."""
+    init_db()
+    db = connect()
+    edited = db.execute(
+        "SELECT * FROM feedback WHERE id IN (SELECT feedback_id FROM change_history "
+        "WHERE actor IN ('user', 'import', 'admin'))"
+    ).fetchall()
+    deleted = db.execute(
+        "SELECT feedback_id FROM change_history WHERE action = 'delete' "
+        "AND feedback_id NOT IN (SELECT id FROM feedback)"
+    ).fetchall()
+    return [dict(r) for r in edited], {r['feedback_id'] for r in deleted}
 
 def delete_feedback(item_id, actor='admin'):
     db = connect()

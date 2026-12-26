@@ -9,6 +9,7 @@ from src.config import ROOT, AI_API_CONFIGURED, ollama_available
 from src.rag import generator
 
 RES = ROOT / 'eval' / 'results'
+RES.mkdir(parents=True, exist_ok=True)
 Q = pd.read_csv(ROOT / 'eval' / 'questions.csv')
 METRICS = ['faith', 'rel', 'useful']      # độ trung thực, độ liên quan, độ hữu ích (thang 1-5)
 
