@@ -1,0 +1,36 @@
+id,text,sentiment,topic,source
+sample_00,thầy giảng dễ hiểu và nhiệt tình .,positive,lecturer,mau-minh-hoa
+sample_01,cô rất tận tâm với sinh viên .,positive,lecturer,mau-minh-hoa
+sample_02,giảng viên có phương pháp dạy hay và ví dụ thực tế .,positive,lecturer,mau-minh-hoa
+sample_03,thầy trả lời câu hỏi rất kỹ .,positive,lecturer,mau-minh-hoa
+sample_04,thầy dạy quá nhanh nên khó theo kịp .,negative,lecturer,mau-minh-hoa
+sample_05,giảng viên hay vào lớp trễ .,negative,lecturer,mau-minh-hoa
+sample_06,cô giảng khó hiểu và ít tương tác với sinh viên .,negative,lecturer,mau-minh-hoa
+sample_07,thầy chấm điểm chưa rõ ràng .,negative,lecturer,mau-minh-hoa
+sample_08,giảng viên dạy bình thường .,neutral,lecturer,mau-minh-hoa
+sample_09,thầy dạy đúng giờ theo lịch .,neutral,lecturer,mau-minh-hoa
+sample_10,môn học hữu ích và nội dung được cập nhật .,positive,training_program,mau-minh-hoa
+sample_11,bài tập thực hành giúp em hiểu bài hơn .,positive,training_program,mau-minh-hoa
+sample_12,giáo trình đầy đủ và dễ đọc .,positive,training_program,mau-minh-hoa
+sample_13,chương trình học sắp xếp hợp lý .,positive,training_program,mau-minh-hoa
+sample_14,môn học có quá nhiều lý thuyết .,negative,training_program,mau-minh-hoa
+sample_15,bài tập nhiều nhưng ít hướng dẫn .,negative,training_program,mau-minh-hoa
+sample_16,tài liệu lỗi thời và cần cập nhật .,negative,training_program,mau-minh-hoa
+sample_17,lịch kiểm tra dồn vào cuối kỳ .,negative,training_program,mau-minh-hoa
+sample_18,môn học có cả lý thuyết và thực hành .,neutral,training_program,mau-minh-hoa
+sample_19,giáo trình theo đúng đề cương .,neutral,training_program,mau-minh-hoa
+sample_20,phòng máy mới và chạy nhanh .,positive,facility,mau-minh-hoa
+sample_21,thư viện yên tĩnh và có nhiều sách .,positive,facility,mau-minh-hoa
+sample_22,wifi ổn định trong phòng học .,positive,facility,mau-minh-hoa
+sample_23,phòng máy cũ và nhiều máy hỏng .,negative,facility,mau-minh-hoa
+sample_24,wifi chập chờn nên khó học online .,negative,facility,mau-minh-hoa
+sample_25,phòng học nóng và máy lạnh không hoạt động .,negative,facility,mau-minh-hoa
+sample_26,máy chiếu mờ và khó nhìn .,negative,facility,mau-minh-hoa
+sample_27,phòng học đủ chỗ ngồi .,neutral,facility,mau-minh-hoa
+sample_28,căn tin mở cửa theo giờ học .,neutral,facility,mau-minh-hoa
+sample_29,bạn bè trong lớp thân thiện .,positive,other,mau-minh-hoa
+sample_30,hoạt động câu lạc bộ rất vui .,positive,other,mau-minh-hoa
+sample_31,thủ tục hành chính chậm .,negative,other,mau-minh-hoa
+sample_32,thông báo thay đổi lịch học quá muộn .,negative,other,mau-minh-hoa
+sample_33,mong nhà trường tổ chức thêm hoạt động .,neutral,other,mau-minh-hoa
+sample_34,em không có ý kiến thêm .,neutral,other,mau-minh-hoa

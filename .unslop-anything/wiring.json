@@ -1,0 +1,766 @@
+{
+  "version": 1,
+  "targets": [
+    "web\\index.html",
+    "web\\style.css",
+    "web\\app.js"
+  ],
+  "items": [
+    {
+      "kind": "file",
+      "value": "web/index.html",
+      "file": "web/index.html",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "https://fonts.googleapis.com",
+      "line": 10,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "link",
+      "value": "https://fonts.gstatic.com",
+      "line": 11,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "link",
+      "value": "https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@500;600;700;800&display=swap",
+      "line": 12,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "link",
+      "value": "/style.css",
+      "line": 13,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "link",
+      "value": "#main",
+      "line": 17,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "link",
+      "value": "#/tong-quan",
+      "line": 21,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "link",
+      "value": "#/tong-quan",
+      "line": 34,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "link",
+      "value": "#/hoi-ai",
+      "line": 35,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "link",
+      "value": "#/khuyen-nghi",
+      "line": 36,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "link",
+      "value": "#/khao-sat",
+      "line": 37,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "link",
+      "value": "#/du-lieu",
+      "line": 38,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "link",
+      "value": "https://smart-edu-insights.base44.app/",
+      "line": 100,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "link",
+      "value": "https://smart-edu-insights.base44.app/",
+      "line": 337,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "link",
+      "value": "/api/v1/feedbacks/export",
+      "line": 357,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "link",
+      "value": "/api/v1/feedbacks/export?template=1",
+      "line": 358,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "link",
+      "value": "/api/v1/feedbacks/export?format=legacy",
+      "line": 359,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "link",
+      "value": "#/hoi-ai",
+      "line": 433,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "field",
+      "value": "topic",
+      "line": 131,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "field",
+      "value": "topic",
+      "line": 132,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "field",
+      "value": "topic",
+      "line": 133,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "field",
+      "value": "topic",
+      "line": 134,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "field",
+      "value": "topic",
+      "line": 135,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "field",
+      "value": "topic",
+      "line": 136,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "field",
+      "value": "topic",
+      "line": 137,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "field",
+      "value": "usefulness_score",
+      "line": 273,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "field",
+      "value": "usefulness_score",
+      "line": 274,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "field",
+      "value": "usefulness_score",
+      "line": 275,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "field",
+      "value": "usefulness_score",
+      "line": 276,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "field",
+      "value": "usefulness_score",
+      "line": 277,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "field",
+      "value": "usability_score",
+      "line": 283,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "field",
+      "value": "usability_score",
+      "line": 284,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "field",
+      "value": "usability_score",
+      "line": 285,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "field",
+      "value": "usability_score",
+      "line": 286,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "field",
+      "value": "usability_score",
+      "line": 287,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "field",
+      "value": "trust_score",
+      "line": 293,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "field",
+      "value": "trust_score",
+      "line": 294,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "field",
+      "value": "trust_score",
+      "line": 295,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "field",
+      "value": "trust_score",
+      "line": 296,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "field",
+      "value": "trust_score",
+      "line": 297,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "field",
+      "value": "evidence_clarity_score",
+      "line": 303,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "field",
+      "value": "evidence_clarity_score",
+      "line": 304,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "field",
+      "value": "evidence_clarity_score",
+      "line": 305,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "field",
+      "value": "evidence_clarity_score",
+      "line": 306,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "field",
+      "value": "evidence_clarity_score",
+      "line": 307,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "field",
+      "value": "recommendation_relevance_score",
+      "line": 313,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "field",
+      "value": "recommendation_relevance_score",
+      "line": 314,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "field",
+      "value": "recommendation_relevance_score",
+      "line": 315,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "field",
+      "value": "recommendation_relevance_score",
+      "line": 316,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "field",
+      "value": "recommendation_relevance_score",
+      "line": 317,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "status",
+      "line": 40,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "main",
+      "line": 44,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "note",
+      "line": 45,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "v-tong-quan",
+      "line": 48,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "h-tong-quan",
+      "line": 52,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "ov-loading",
+      "line": 57,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "ov-error",
+      "line": 58,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "ov-retry",
+      "line": 59,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "ov-empty",
+      "line": 61,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "ov",
+      "line": 65,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "n-total",
+      "line": 69,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "n-pos-pct",
+      "line": 75,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "n-pos-sub",
+      "line": 76,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "n-topics",
+      "line": 80,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "shares",
+      "line": 88,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "bar-all",
+      "line": 90,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "topics",
+      "line": 102,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "ins-btn",
+      "line": 111,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "ins-out",
+      "line": 113,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "v-hoi-ai",
+      "line": 118,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "h-hoi-ai",
+      "line": 122,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "ask-form",
+      "line": 128,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "q",
+      "line": 150,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "sent",
+      "line": 151,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "ask-course",
+      "line": 157,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "q-error",
+      "line": 162,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "result",
+      "line": 167,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "res-loading",
+      "line": 169,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "res-error",
+      "line": 170,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "res-retry",
+      "line": 171,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "res-body",
+      "line": 173,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "ans",
+      "line": 174,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "n-cite",
+      "line": 175,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "cites",
+      "line": 176,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "cites-empty",
+      "line": 177,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "add-form",
+      "line": 183,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "add-course-id",
+      "line": 187,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "add-course-name",
+      "line": 191,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "add-semester",
+      "line": 195,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "add-text",
+      "line": 199,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "add-anonymize",
+      "line": 201,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "add-msg",
+      "line": 206,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "v-khuyen-nghi",
+      "line": 212,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "h-khuyen-nghi",
+      "line": 216,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "rec-topic",
+      "line": 225,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "rec-course",
+      "line": 237,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "rec-style",
+      "line": 243,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "rec-btn",
+      "line": 252,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "rec-out",
+      "line": 255,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "v-khao-sat",
+      "line": 259,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "h-khao-sat",
+      "line": 263,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "survey-form",
+      "line": 268,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "survey-comment",
+      "line": 324,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "survey-msg",
+      "line": 326,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "v-du-lieu",
+      "line": 332,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "h-du-lieu",
+      "line": 336,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "token-form",
+      "line": 345,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "admin-token",
+      "line": 347,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "token-msg",
+      "line": 349,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "import-form",
+      "line": 366,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "import-file",
+      "line": 368,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "import-msg",
+      "line": 370,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "sys-status",
+      "line": 379,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "del-dialog",
+      "line": 387,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "del-title",
+      "line": 389,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "edit-dialog",
+      "line": 398,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "edit-form",
+      "line": 399,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "edit-title",
+      "line": 400,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "edit-text",
+      "line": 402,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "edit-topic",
+      "line": 406,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "edit-sentiment",
+      "line": 417,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "edit-cancel",
+      "line": 425,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "t-topic",
+      "line": 431,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "id",
+      "value": "t-cite",
+      "line": 442,
+      "file": "web/index.html"
+    },
+    {
+      "kind": "file",
+      "value": "web/style.css",
+      "file": "web/style.css",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "web/app.js",
+      "file": "web/app.js",
+      "line": 1
+    }
+  ]
+}
