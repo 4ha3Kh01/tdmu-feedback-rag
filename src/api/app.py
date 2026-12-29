@@ -6,6 +6,7 @@ import os
 import uuid
 from collections import Counter
 from functools import wraps
+from werkzeug.middleware.proxy_fix import ProxyFix
 
 from flask import Flask, Response, jsonify, request
 
@@ -44,6 +45,7 @@ from src.rag import generator, store
 from src.sentiment.classify import anonymize_text, check_sensitive, classify_one
 
 app = Flask(__name__, static_folder=str(ROOT / 'web'), static_url_path='')
+app.wsgi_app = ProxyFix(app.wsgi_app, x_proto=1)
 MAX_LEN = 500          # số ký tự tối đa của một câu hỏi hoặc một ý kiến
 logging.basicConfig(level=logging.INFO, format='%(asctime)s %(levelname)s %(message)s')
 database.init_db()
