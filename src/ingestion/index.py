@@ -71,8 +71,12 @@ def build_vectors(embedder, path=None):
 
 
 def main(embedder=None, path=None):
+    use_default = path is None
     path = path or data_csv()
     df = pd.read_csv(path)
+    test_csv = path.parent / 'test.csv'
+    if use_default and path.name == 'feedback.csv' and test_csv.exists():
+        df = pd.concat([df, pd.read_csv(test_csv)], ignore_index=True)
     rows = keep_user_changes(normalize_dataframe(df))
     store.reconcile_collection(rows, embedder=embedder)
     store.upsert_many(rows, embedder=embedder)

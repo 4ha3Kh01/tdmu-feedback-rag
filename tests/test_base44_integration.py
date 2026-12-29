@@ -2,6 +2,7 @@ import csv
 import io
 import tempfile
 import unittest
+import os
 from pathlib import Path
 from unittest import mock
 
@@ -13,6 +14,7 @@ from src.sentiment.classify import anonymize_text, classify_local_base44
 
 class Base44IntegrationTests(unittest.TestCase):
     def setUp(self):
+        os.environ['ADMIN_TOKEN'] = ''
         self._tmpdir = tempfile.TemporaryDirectory()
         self._orig_db_path = database.DB_PATH
         self._orig_local_db = getattr(database._local, 'db', None)

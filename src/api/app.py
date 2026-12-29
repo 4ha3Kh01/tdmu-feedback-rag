@@ -613,7 +613,9 @@ def export_survey():
     ]
     writer = csv.DictWriter(output, fieldnames=fieldnames, extrasaction='ignore')
     writer.writeheader()
-    writer.writerows(database.survey_rows())
+    for row in database.survey_rows():
+        writer.writerow({k: "'" + v if isinstance(v, str) and v.startswith(('=', '+', '-', '@')) else v
+                         for k, v in row.items()})
     return Response(
         output.getvalue(),
         mimetype='text/csv; charset=utf-8',
