@@ -112,6 +112,25 @@ class Base44IntegrationTests(unittest.TestCase):
         self.assertEqual(schema['topics'], BASE44_TOPICS)
         self.assertEqual(schema['csv_columns'], BASE44_CSV_COLUMNS)
 
+    def test_admin_token_validation_requires_configured_matching_token(self):
+        with mock.patch.dict(os.environ, {'ADMIN_TOKEN': 'correct-token'}):
+            wrong = self.client.get(
+                '/api/v1/admin/token/validate',
+                headers={'X-Admin-Token': 'wrong-token'},
+            )
+            correct = self.client.get(
+                '/api/v1/admin/token/validate',
+                headers={'X-Admin-Token': 'correct-token'},
+            )
+        with mock.patch.dict(os.environ, {'ADMIN_TOKEN': ''}):
+            unconfigured = self.client.get(
+                '/api/v1/admin/token/validate',
+                headers={'X-Admin-Token': 'any-token'},
+            )
+        self.assertEqual(wrong.status_code, 403)
+        self.assertEqual(correct.status_code, 200)
+        self.assertEqual(unconfigured.status_code, 409)
+
     def test_export_template_matches_base44_schema(self):
         resp = self.client.get('/api/v1/feedbacks/export?template=1')
         self.assertEqual(resp.status_code, 200)

@@ -1014,6 +1014,15 @@ def feedback_history():
     return jsonify({'history': database.history()})
 
 
+@app.get('/api/v1/admin/token/validate')
+def validate_admin_token():
+    if not os.getenv('ADMIN_TOKEN', '').strip():
+        return bad('Máy chủ chưa cấu hình ADMIN_TOKEN nên không thể xác thực mã quản trị', 409)
+    if not mutation_allowed():
+        return bad('Mã quản trị không đúng', 403)
+    return jsonify({'valid': True})
+
+
 if __name__ == '__main__':
     if HOST not in ('127.0.0.1', 'localhost') and not os.getenv('ADMIN_TOKEN', '').strip():
         logging.warning('Đang mở ra ngoài máy mà chưa đặt ADMIN_TOKEN: ai cũng sửa và xóa được dữ liệu.')

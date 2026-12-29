@@ -445,13 +445,34 @@ $('#import-form')?.addEventListener('submit', async (e) => {
   }
 });
 
-$('#token-form').addEventListener('submit', (e) => {
+$('#token-form').addEventListener('submit', async (e) => {
   e.preventDefault();
   const value = $('#admin-token').value.trim();
-  if (value) localStorage.setItem('eduthinks.admin_token', value);
-  else localStorage.removeItem('eduthinks.admin_token');
-  $('#admin-token').value = '';
-  $('#token-msg').textContent = value ? 'Đã lưu mã quản trị.' : 'Đã xóa mã quản trị.';
+  const button = $('#token-form button[type="submit"]');
+  const msg = $('#token-msg');
+  if (!value) {
+    localStorage.removeItem('eduthinks.admin_token');
+    msg.textContent = 'Đã xóa mã quản trị.';
+    return;
+  }
+
+  button.disabled = true;
+  msg.textContent = 'Đang kiểm tra mã quản trị...';
+  try {
+    const res = await fetch('/api/v1/admin/token/validate', {
+      headers: { 'X-Admin-Token': value },
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.status === 403) throw new Error('Mã quản trị không đúng.');
+    if (!res.ok) throw new Error(data.error || 'Không thể kiểm tra mã quản trị (mã ' + res.status + ')');
+    localStorage.setItem('eduthinks.admin_token', value);
+    $('#admin-token').value = '';
+    msg.textContent = 'Mã quản trị chính xác. Đã lưu.';
+  } catch (err) {
+    msg.textContent = err.message || 'Không thể kiểm tra mã quản trị.';
+  } finally {
+    button.disabled = false;
+  }
 });
 
 // Liên kết tải tệp không gửi được header, nên tải bằng fetch kèm mã quản trị.
