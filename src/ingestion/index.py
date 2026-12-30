@@ -1,4 +1,4 @@
-"""Nạp CSV (lược đồ cũ hoặc lược đồ Base44 EduThinks) vào ChromaDB và SQLite.
+"""Nạp CSV (lược đồ cũ hoặc lược đồ EduThinks) vào ChromaDB và SQLite.
 Chạy: python -m src.ingestion.index [embedder] [đường_dẫn_csv]
 """
 import sys
@@ -10,7 +10,7 @@ from src.sentiment.classify import anonymize_text, classify_local_base44
 
 
 def normalize_dataframe(df):
-    """Chuẩn hóa DataFrame từ cả định dạng UIT-VSFC cũ lẫn CSV Base44 EduThinks."""
+    """Chuẩn hóa DataFrame từ cả định dạng UIT-VSFC cũ lẫn CSV EduThinks."""
     out = pd.DataFrame()
     if 'content' in df.columns and 'text' not in df.columns:
         out['text'] = df['content'].fillna('').astype(str)

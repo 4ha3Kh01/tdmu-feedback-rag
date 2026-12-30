@@ -142,7 +142,7 @@ def check_input():
 
 @app.after_request
 def secure(resp):
-    """Headers bảo mật cùng CORS cho phép https://smart-edu-insights.base44.app gọi API."""
+    """Headers bảo mật cùng CORS theo danh sách CORS_ORIGINS cấu hình sẵn."""
     if not request.path.startswith('/api/'):
         resp.headers['Content-Security-Policy'] = (
             "default-src 'self'; "
@@ -255,13 +255,13 @@ def health():
         'llm_model': active_llm_model(),
         'base44_app_url': BASE44_APP_URL,
         'base44_app_id': BASE44_APP_ID,
-        'schema_version': 'base44-eduthinks-v1',
+        'schema_version': 'eduthinks-v1',
     })
 
 
 @app.get('/api/v1/system/status')
 def system_status():
-    """Trạng thái hệ thống tương thích với AiStatusPanel / Settings trên smart-edu-insights.base44.app."""
+    """Trạng thái hệ thống, dịch vụ AI và cấu hình RAG hiện hành."""
     indexed = store.count()
     db_total = len(database.all_feedbacks())
     return jsonify({
@@ -308,7 +308,7 @@ def system_status():
 
 @app.get('/api/v1/schema')
 def schema_info():
-    """Trả về từ điển nhãn/schema đồng bộ với smart-edu-insights.base44.app."""
+    """Trả về từ điển nhãn và lược đồ chuẩn EduThinks."""
     return jsonify({
         'topics': BASE44_TOPICS,
         'legacy_topics': TOPICS,
@@ -369,7 +369,7 @@ def summary():
 @app.post('/api/v1/rag/query')
 def rag_query():
     b = request.get_json(silent=True) or {}
-    # Chấp nhận cả 'question' (cũ) và 'query' (Base44 assistant)
+    # Chấp nhận cả 'question' và 'query'
     question = (b.get('question') or b.get('query') or '').strip()
     filters = b.get('filters') if isinstance(b.get('filters'), dict) else {}
     topic = (b.get('topic') or filters.get('topic') or None)
@@ -554,7 +554,7 @@ def _parse_score(val, required=True):
 @app.post('/api/v1/survey')
 def submit_survey():
     b = request.get_json(silent=True) or {}
-    # Hỗ trợ cả 3 trường cũ (usefulness, ease_of_use, trust) và 5 trường Base44 EduThinks
+    # Hỗ trợ cả 3 trường cũ (usefulness, ease_of_use, trust) và 5 trường EduThinks
     usefulness, err = _parse_score(b.get('usefulness') if b.get('usefulness') is not None else b.get('usefulness_score'))
     if err:
         return bad(err)
@@ -701,7 +701,7 @@ def add_feedback():
 
 @app.post('/api/v1/feedbacks/import')
 def import_feedbacks():
-    """Nhập CSV theo đúng lược đồ Base44 (feedback_id,content,course_id,...) hoặc định dạng cũ (id,text,...)."""
+    """Nhập CSV theo đúng lược đồ EduThinks (feedback_id,content,course_id,...) hoặc định dạng cũ (id,text,...)."""
     if not mutation_allowed():
         return bad('Cần mã quản trị để nhập dữ liệu', 403)
     csv_text = ''
@@ -784,7 +784,7 @@ def import_feedbacks():
 
 @app.get('/api/v1/feedbacks/export')
 def export_feedbacks():
-    """Xuất CSV theo đúng lược đồ của https://smart-edu-insights.base44.app/ (?template=1 để tải mẫu)."""
+    """Xuất CSV theo lược đồ chuẩn EduThinks (?template=1 để tải mẫu)."""
     if not request.args.get('template') and not mutation_allowed():
         return bad('Cần mã quản trị để xuất dữ liệu', 403)
     output = io.StringIO()
@@ -822,7 +822,7 @@ def export_feedbacks():
                 'aspect': r['aspect'],
                 'anonymized': r['anonymized'] or 'yes',
             })
-        filename = 'eduthinks-feedback-base44.csv'
+        filename = 'eduthinks-feedback.csv'
     return Response(
         '\ufeff' + output.getvalue(),
         mimetype='text/csv; charset=utf-8',

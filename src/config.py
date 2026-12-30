@@ -77,7 +77,7 @@ def ai_configured():
 
 
 def provider_statuses():
-    """Trả về trạng thái các provider tương thích với giao diện AiStatusPanel của Base44."""
+    """Trả về trạng thái các provider AI và bộ nhúng vector hiện hành."""
     ollama_ok = ollama_available()
     return [
         {
@@ -122,7 +122,7 @@ MIN_SCORE = float(os.getenv('MIN_SCORE', '0.15' if EMBEDDER == 'hash' else '0'))
 TOPICS = ['lecturer', 'training_program', 'facility', 'other']
 SENTS = ['negative', 'neutral', 'positive']
 
-# Lược đồ đồng bộ với https://smart-edu-insights.base44.app/ (EduThinks).
+# Lược đồ 6 chủ đề EduThinks.
 BASE44_TOPICS = [
     'course_content',
     'teaching_method',
@@ -212,14 +212,14 @@ BASE44_TO_LEGACY_TOPICS = {
 
 
 def to_base44_topic(topic):
-    """Ánh xạ nhãn chủ đề cũ (UIT-VSFC) sang 6 chủ đề của smart-edu-insights.base44.app."""
+    """Ánh xạ nhãn chủ đề cũ (UIT-VSFC) sang 6 chủ đề EduThinks."""
     if not topic:
         return 'other'
     return LEGACY_TO_BASE44_TOPIC.get(topic, topic if topic in BASE44_TOPICS else 'other')
 
 
 def topic_equivalents(topic):
-    """Trả về danh sách chủ đề tương đương để truy vấn xuyên suốt cả dữ liệu cũ và dữ liệu Base44."""
+    """Trả về danh sách chủ đề tương đương để truy vấn xuyên suốt dữ liệu cũ và lược đồ 6 chủ đề."""
     if not topic:
         return []
     return BASE44_TO_LEGACY_TOPICS.get(topic, [topic])

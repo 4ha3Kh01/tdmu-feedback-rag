@@ -102,7 +102,7 @@ def init_db():
         );
     """)
 
-    # Migration an toàn cho DB hiện có để hỗ trợ đầy đủ lược đồ Base44 EduThinks.
+    # Migration an toàn cho DB hiện có để hỗ trợ đầy đủ lược đồ EduThinks.
     _ensure_column(db, 'feedback', 'course_id', "TEXT NOT NULL DEFAULT ''")
     _ensure_column(db, 'feedback', 'course_name', "TEXT NOT NULL DEFAULT ''")
     _ensure_column(db, 'feedback', 'semester', "TEXT NOT NULL DEFAULT ''")

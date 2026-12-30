@@ -126,7 +126,7 @@ async function loadOverview() {
     const combinedCourses = courseRes.courses?.length ? courseRes.courses : (d.courses || []);
     fillCourseSelects(combinedCourses);
     show($('#note'), d.total < 100);
-    $('#note').textContent = 'Đang hiển thị bộ dữ liệu mẫu. Bạn có thể nhập CSV chuẩn từ smart-edu-insights.base44.app ở mục Dữ liệu hoặc nạp bộ UIT-VSFC.';
+    $('#note').textContent = 'Đang hiển thị bộ dữ liệu mẫu. Bạn có thể nhập tệp CSV chuẩn ở mục Dữ liệu hoặc nạp bộ UIT-VSFC.';
     show($('#ov'), true);
   } catch (e) {
     $('#ov-error p').textContent = 'Không tải được số liệu: ' + e.message;
@@ -179,7 +179,7 @@ async function loadSystemStatus() {
     });
     box.appendChild(grid);
 
-    const meta = makeEl('p', 'hint', 'Truy xuất: ' + s.retrieval.label + ' · Nguồn đồng bộ: ' + s.integration.base44_app_url);
+    const meta = makeEl('p', 'hint', 'Truy xuất: ' + s.retrieval.label);
     meta.style.margin = '1.1rem 0 0';
     meta.style.fontSize = '0.82rem';
     box.appendChild(meta);

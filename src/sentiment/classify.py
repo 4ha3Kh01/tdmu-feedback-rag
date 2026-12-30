@@ -70,7 +70,7 @@ _TOPIC_RULES = {
     'training_program': ('chương trình', 'học phần', 'môn học', 'bài tập', 'tài liệu', 'giáo trình', 'nội dung', 'đề thi', 'chương trình đào tạo', 'slide', 'kiểm tra'),
 }
 
-# Luật từ khóa chi tiết cho 6 chủ đề của https://smart-edu-insights.base44.app/.
+# Luật từ khóa chi tiết cho 6 chủ đề EduThinks.
 _BASE44_TOPIC_RULES = {
     'facilities': ('phòng', 'máy tính', 'phòng máy', 'wifi', 'internet', 'mạng', 'thiết bị', 'cơ sở vật chất', 'thư viện', 'bàn ghế', 'điều hòa', 'máy chiếu'),
     'learning_materials': ('tài liệu', 'giáo trình', 'slide', 'học liệu', 'sách', 'video', 'tham khảo', 'ví dụ có lời giải', 'nguồn đọc'),
@@ -145,7 +145,7 @@ def classify_local(text):
     return _classify_by_rules(text, _TOPIC_RULES)
 
 def classify_local_base44(text):
-    """Phân loại offline trả về [sentiment, topic] theo 6 chủ đề của Base44 EduThinks."""
+    """Phân loại offline trả về [sentiment, topic] theo 6 chủ đề EduThinks."""
     return _classify_by_rules(text, _BASE44_TOPIC_RULES)
 
 

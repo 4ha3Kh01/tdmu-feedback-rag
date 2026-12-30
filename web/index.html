@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="EduThinks — Nền tảng phân tích phản hồi người học, hỏi đáp RAG có dẫn chứng và khuyến nghị học tập đồng bộ với Base44.">
+  <meta name="description" content="EduThinks — Nền tảng phân tích phản hồi người học, hỏi đáp RAG có dẫn chứng và khuyến nghị học tập.">
   <title>EduThinks — Phân tích phản hồi học thuật</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2332409a'/%3E%3Cpath d='M7 22l3-12h4l-3 12H7zm7 0l3-12h4l-3 12h-4zm7 0l2-8h3l-2 8h-3z' fill='%23ffffff'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="/style.css">
@@ -94,7 +94,7 @@
 
       <div class="section-subhead">
         <h2>Theo chủ đề</h2>
-        <p class="hint">Chọn một chủ đề để hỏi AI chuyên sâu (chuẩn <a href="https://smart-edu-insights.base44.app/" target="_blank" rel="noopener noreferrer">EduThinks</a>).</p>
+        <p class="hint">Chọn một chủ đề để hỏi AI chuyên sâu (chuẩn 6 nhóm EduThinks).</p>
       </div>
       <ul id="topics" class="topics"></ul>
     </div>
@@ -325,13 +325,13 @@
     </form>
   </section>
 
-  <!-- Màn 5: Đồng bộ dữ liệu CSV với smart-edu-insights.base44.app -->
+  <!-- Màn 5: Quản lý và nhập/xuất dữ liệu CSV -->
   <section id="v-du-lieu" aria-labelledby="h-du-lieu" hidden>
     <div class="section-head">
       <div>
         <p class="eyebrow">Quản trị &amp; Tích hợp</p>
-        <h1 id="h-du-lieu" tabindex="-1">Đồng bộ dữ liệu</h1>
-        <p class="hint">Tương thích hoàn toàn với <a href="https://smart-edu-insights.base44.app/" target="_blank" rel="noopener noreferrer">smart-edu-insights.base44.app</a> qua tệp CSV chuẩn (<code>feedback_id, content, course_id, course_name, semester, created_at, source, sentiment, topic, aspect, anonymized</code>).</p>
+        <h1 id="h-du-lieu" tabindex="-1">Quản lý dữ liệu</h1>
+        <p class="hint">Nhập và xuất tệp CSV theo lược đồ chuẩn EduThinks (<code>feedback_id, content, course_id, course_name, semester, created_at, source, sentiment, topic, aspect, anonymized</code>).</p>
       </div>
     </div>
 
@@ -351,7 +351,7 @@
         <h2>Xuất dữ liệu &amp; tệp mẫu</h2>
         <p class="hint">Tải về tệp CSV chuẩn UTF-8 để nhập thẳng vào EduThinks hoặc sao lưu cục bộ.</p>
         <div class="btn-stack">
-          <a class="btn" href="/api/v1/feedbacks/export"><span>Xuất CSV (chuẩn Base44)</span><span aria-hidden="true">↓</span></a>
+          <a class="btn" href="/api/v1/feedbacks/export"><span>Xuất CSV (chuẩn EduThinks)</span><span aria-hidden="true">↓</span></a>
           <a class="btn" href="/api/v1/feedbacks/export?template=1"><span>Tải file CSV mẫu </span><span aria-hidden="true">↓</span></a>
           <a class="btn" href="/api/v1/feedbacks/export?format=legacy"><span>Xuất CSV (chuẩn cũ)</span><span aria-hidden="true">↓</span></a>
         </div>

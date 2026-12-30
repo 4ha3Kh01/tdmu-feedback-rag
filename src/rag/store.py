@@ -62,7 +62,7 @@ def count(embedder=None):
 
 
 def add_many(rows, batch=500, embedder=None, actor='ingestion'):
-    """rows: list dict có id, text, topic, sentiment, source (và các trường Base44 tùy chọn)."""
+    """rows: list dict có id, text, topic, sentiment, source (và các trường mở rộng EduThinks tùy chọn)."""
     if not rows:
         return
     for i in range(0, len(rows), batch):
