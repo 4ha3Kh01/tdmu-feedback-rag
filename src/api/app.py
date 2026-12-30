@@ -366,6 +366,31 @@ def summary():
     return jsonify(out)
 
 
+@app.get('/api/v1/analytics/insights-extra')
+def analytics_extra():
+    """Trích xuất từ khóa nổi bật, nhóm ý kiến tương tự và xu hướng theo học kỳ."""
+    from src.analytics import extract_keywords, cluster_feedback, semester_trends
+    topic = request.args.get('topic') or None
+    course_id = request.args.get('course_id') or None
+    semester = request.args.get('semester') or None
+    if topic and topic not in ALL_TOPICS:
+        return bad('Chủ đề không hợp lệ')
+    rows = database.all_feedbacks()
+    if topic:
+        equiv = set(topic_equivalents(topic))
+        rows = [r for r in rows if r.get('topic') in equiv or to_base44_topic(r.get('topic')) == topic]
+    if course_id:
+        rows = [r for r in rows if r.get('course_id') == course_id]
+    if semester:
+        rows = [r for r in rows if r.get('semester') == semester]
+    return jsonify({
+        'total': len(rows),
+        'keywords': extract_keywords(rows, top_n=15),
+        'clusters': cluster_feedback(rows, n_clusters=5),
+        'trends': semester_trends(rows),
+    })
+
+
 @app.post('/api/v1/rag/query')
 def rag_query():
     b = request.get_json(silent=True) or {}

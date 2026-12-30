@@ -1,0 +1,3 @@
+embedder,k,n_questions,precision_at_k,recall_at_k,hit_at_k
+hash,3,30,0.5,0.5,0.6
+hash,5,30,0.513,0.513,0.733

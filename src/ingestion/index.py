@@ -7,7 +7,8 @@ import pandas as pd
 from src import database
 from src.config import data_csv, ALL_TOPICS, SENTS
 from src.rag import store
-from src.sentiment.classify import anonymize_text, classify_local_base44
+from src.ingestion.splitter import recursive_split
+from src.sentiment.classify import anonymize_text, classify_local_base44, normalize_vi_text
 
 
 def normalize_dataframe(df):
@@ -43,19 +44,28 @@ def normalize_dataframe(df):
     records = []
     for row in out.to_dict('records'):
         cleaned, _, _ = anonymize_text(row['text'])
-        row['text'] = cleaned
+        cleaned = normalize_vi_text(cleaned)
         if row['sentiment'] not in SENTS or row['topic'] not in ALL_TOPICS:
             auto_sent, auto_topic = classify_local_base44(cleaned)
             if row['sentiment'] not in SENTS:
                 row['sentiment'] = auto_sent
             if row['topic'] not in ALL_TOPICS:
                 row['topic'] = auto_topic
-        if not row['id']:
-            row['id'] = f'row_{len(records):05d}'
+        base_id = row['id'] or f'row_{len(records):05d}'
         row['data_origin'] = 'demo' if row['source'] == 'mau-minh-hoa' else 'real'
         if not row['created_at']:
             row.pop('created_at', None)
-        records.append(row)
+        chunks = recursive_split(cleaned, chunk_size=500, chunk_overlap=80)
+        if len(chunks) <= 1:
+            row['id'] = base_id
+            row['text'] = cleaned
+            records.append(row)
+        else:
+            for ci, chunk in enumerate(chunks):
+                item = dict(row)
+                item['id'] = f'{base_id}_c{ci}'
+                item['text'] = chunk
+                records.append(item)
     return records
 
 def keep_user_changes(rows):

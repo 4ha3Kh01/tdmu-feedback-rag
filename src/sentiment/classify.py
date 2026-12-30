@@ -198,3 +198,41 @@ def anonymize_text(text):
 def check_sensitive(text):
     """Có thông tin nhạy cảm hay không, dùng cùng bộ quy tắc với phần ẩn danh."""
     return anonymize_text(text)[2] > 0
+
+
+_VI_ABBREV = {
+    'gv': 'giảng viên',
+    'sv': 'sinh viên',
+    'ko': 'không',
+    'kh': 'không',
+    'k': 'không',
+    'dc': 'được',
+    'đc': 'được',
+    'bt': 'bài tập',
+    'kt': 'kiểm tra',
+    'csvc': 'cơ sở vật chất',
+    'ctđt': 'chương trình đào tạo',
+    'ctdt': 'chương trình đào tạo',
+    'mng': 'mọi người',
+    'mk': 'mình',
+    'vs': 'với',
+    'ntn': 'như thế nào',
+    't': 'tôi',
+    'e': 'em',
+    'j': 'gì',
+    'r': 'rồi',
+    'wa': 'quá',
+}
+_ABBREV_RE = re.compile(
+    r'(?<![\wÀ-ỹ])(' + '|'.join(sorted(_VI_ABBREV.keys(), key=len, reverse=True)) + r')(?![\wÀ-ỹ])',
+    flags=re.I,
+)
+
+
+def normalize_vi_text(text):
+    """Chuẩn hóa Unicode NFC, khoảng trắng và các từ viết tắt/từ lóng tiếng Việt phổ biến."""
+    s = unicodedata.normalize('NFC', str(text or ''))
+    s = ' '.join(s.split())
+    s = _ABBREV_RE.sub(lambda m: _VI_ABBREV[m.group(1).lower()], s)
+    return s
+

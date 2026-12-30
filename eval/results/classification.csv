@@ -1,0 +1,3 @@
+method,task,n,accuracy,macro_f1,weighted_f1
+TF-IDF + LogReg (mốc so sánh),sentiment,500,0.91,0.74,0.901
+TF-IDF + LogReg (mốc so sánh),topic,500,0.874,0.706,0.863

@@ -128,6 +128,7 @@ async function loadOverview() {
     show($('#note'), d.total < 100);
     $('#note').textContent = 'Đang hiển thị bộ dữ liệu mẫu. Bạn có thể nhập tệp CSV chuẩn ở mục Dữ liệu hoặc nạp bộ UIT-VSFC.';
     show($('#ov'), true);
+    loadExtraAnalytics();
   } catch (e) {
     $('#ov-error p').textContent = 'Không tải được số liệu: ' + e.message;
     show($('#ov-error'), true);
@@ -136,6 +137,45 @@ async function loadOverview() {
   }
 }
 $('#ov-retry').addEventListener('click', loadOverview);
+
+async function loadExtraAnalytics() {
+  const wrap = $('#analytics-extra');
+  if (!wrap) return;
+  try {
+    const ex = await api('/analytics/insights-extra');
+    if (!ex || ex.total === 0) { show(wrap, false); return; }
+    const kwBox = $('#kw-list');
+    kwBox.replaceChildren();
+    (ex.keywords || []).forEach((k) => {
+      kwBox.appendChild(makeEl('span', 'kw-tag', k.keyword + ' (' + k.count + ')'));
+    });
+
+    const trBox = $('#trend-list');
+    trBox.replaceChildren();
+    (ex.trends || []).forEach((t) => {
+      const row = makeEl('div', 'trend-row');
+      row.appendChild(makeEl('span', 'trend-sem', t.semester));
+      row.appendChild(makeEl('span', 'trend-val', t.total + ' · ' + t.positive_pct + '% tích cực · ' + t.negative_pct + '% tiêu cực'));
+      trBox.appendChild(row);
+    });
+
+    const clBox = $('#cluster-list');
+    clBox.replaceChildren();
+    (ex.clusters || []).forEach((c) => {
+      const card = makeEl('div', 'cluster-item');
+      card.appendChild(makeEl('p', 'cluster-head', c.label + ' (' + c.count + ' ý kiến)'));
+      const meta = 'Tích cực ' + c.sentiment.positive + ' · Trung lập ' + c.sentiment.neutral + ' · Tiêu cực ' + c.sentiment.negative;
+      card.appendChild(makeEl('p', 'hint', meta));
+      (c.samples || []).forEach((s) => {
+        card.appendChild(makeEl('p', 'cluster-sample', '“' + s.text + '”'));
+      });
+      clBox.appendChild(card);
+    });
+    show(wrap, true);
+  } catch {
+    show(wrap, false);
+  }
+}
 
 function makeEl(tag, className, text) {
   const el = document.createElement(tag);

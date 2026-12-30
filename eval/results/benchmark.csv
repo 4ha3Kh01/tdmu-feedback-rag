@@ -1,0 +1,2 @@
+embedder,docs_count,n_queries,top_k,mean_ms,p50_ms,p95_ms,max_ms
+hash,12878,30,5,13.44,12.98,15.73,18.11
