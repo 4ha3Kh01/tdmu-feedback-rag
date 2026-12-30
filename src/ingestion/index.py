@@ -2,6 +2,7 @@
 Chạy: python -m src.ingestion.index [embedder] [đường_dẫn_csv]
 """
 import sys
+from pathlib import Path
 import pandas as pd
 from src import database
 from src.config import data_csv, ALL_TOPICS, SENTS
@@ -72,7 +73,7 @@ def build_vectors(embedder, path=None):
 
 def main(embedder=None, path=None):
     use_default = path is None
-    path = path or data_csv()
+    path = Path(path) if path is not None else data_csv()
     df = pd.read_csv(path)
     test_csv = path.parent / 'test.csv'
     if use_default and path.name == 'feedback.csv' and test_csv.exists():
