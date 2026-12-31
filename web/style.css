@@ -443,13 +443,44 @@ i.neg, .dot.neg { background: var(--neg); }
 .insights-card { margin-top: 1.75rem; }
 .insights-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 .insights-head h2 { margin: 0.15rem 0 0; }
-.insights, .answer { white-space: pre-line; margin: 1rem 0 0; color: var(--text-soft); line-height: 1.7; }
+.insights, .answer { margin: 1rem 0 0; color: var(--text-soft); line-height: 1.7; }
 .insights:empty { margin-top: 0; }
 .answer {
   margin-top: 0; padding: 1.15rem 1.35rem;
   background: var(--surface-soft); border: 1px solid var(--line);
   border-radius: var(--radius-md); color: var(--text);
 }
+.formatted-heading {
+  margin: 1rem 0 0.45rem;
+  color: var(--text);
+  font-size: 0.98rem;
+  text-transform: uppercase;
+}
+.insights > .formatted-heading:first-child,
+.answer > .formatted-heading:first-child,
+#rec-out > .formatted-heading:first-child { margin-top: 0; }
+.insights > p, .answer > p, #rec-out > p { margin: 0.55rem 0; }
+.insights ol, .insights ul, .answer ol, .answer ul, #rec-out ol, #rec-out ul {
+  margin: 0.55rem 0 0.8rem;
+  padding-left: 1.5rem;
+}
+.insights li + li, .answer li + li, #rec-out li + li { margin-top: 0.35rem; }
+.insights hr, .answer hr, #rec-out hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 1rem 0;
+}
+.formatted-label { text-transform: uppercase; }
+.formatted-citation {
+  display: inline-block;
+  padding: 0.05rem 0.38rem;
+  border-radius: var(--radius-pill);
+  background: var(--surface-pill);
+  color: var(--brand-blue);
+  font-size: 0.82em;
+  font-weight: 700;
+}
+.formatted-sources { list-style: none; padding-left: 0 !important; }
 
 /* ===== Segmented Topics & Quick Prompts ===== */
 .seg { display: flex; flex-wrap: wrap; gap: 0.5rem; }

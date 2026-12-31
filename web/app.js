@@ -184,6 +184,109 @@ function makeEl(tag, className, text) {
   return el;
 }
 
+function appendInlineMarkdown(parent, text) {
+  const pattern = /(\*\*.+?\*\*|__.+?__|`[^`]+`|\*[^*\n]+\*|_[^_\n]+_|\[[\w-]+\])/g;
+  let position = 0;
+  let match;
+  while ((match = pattern.exec(text))) {
+    if (match.index > position) parent.append(document.createTextNode(text.slice(position, match.index)));
+    const token = match[0];
+    let element;
+    let content;
+    if (token.startsWith('**') || token.startsWith('__')) {
+      content = token.slice(2, -2);
+      element = makeEl('strong', /^(?:Tóm tắt|Gợi ý|Lưu ý trước khi học|Cách chuẩn bị|Nguồn tham khảo)(?:\s*\([^)]*\))?:?$/i.test(content)
+        ? 'formatted-label'
+        : '', content);
+      content = undefined;
+    } else if (token.startsWith('`')) {
+      element = document.createElement('code');
+      content = token.slice(1, -1);
+    } else if (token.startsWith('[')) {
+      element = makeEl('span', 'formatted-citation', token.slice(1, -1));
+    } else {
+      element = document.createElement('em');
+      content = token.slice(1, -1);
+    }
+    if (content !== undefined) element.textContent = content;
+    parent.append(element);
+    position = pattern.lastIndex;
+  }
+  if (position < text.length) parent.append(document.createTextNode(text.slice(position)));
+}
+
+function renderFormattedText(container, text) {
+  container.replaceChildren();
+  const lines = String(text || '').replace(/\r\n?/g, '\n').split('\n');
+  const headingLine = (line) => /^\s{0,3}#{1,3}\s+/.test(line);
+  const orderedLine = (line) => /^\s*\d+[.)]\s+/.test(line);
+  const unorderedLine = (line) => /^\s*[-*+]\s+/.test(line);
+  const sourceLine = (line) => /^\s*\[[\w-]+\]\s+\S/.test(line);
+  const specialLine = (line) => /^\s{0,3}(?:---+|___+|\*\*\*+)\s*$/.test(line) ||
+    headingLine(line) ||
+    orderedLine(line) || unorderedLine(line) || sourceLine(line);
+  let index = 0;
+
+  while (index < lines.length) {
+    if (!lines[index].trim()) {
+      index++;
+      continue;
+    }
+    if (/^\s{0,3}(?:---+|___+|\*\*\*+)\s*$/.test(lines[index])) {
+      container.append(document.createElement('hr'));
+      index++;
+      continue;
+    }
+    if (headingLine(lines[index])) {
+      const match = lines[index].match(/^\s{0,3}(#{1,3})\s+(.+?)\s*#*\s*$/);
+      const heading = makeEl(match[1].length < 3 ? 'h3' : 'h4', 'formatted-heading');
+      appendInlineMarkdown(heading, match[2]);
+      container.append(heading);
+      index++;
+      continue;
+    }
+    if (orderedLine(lines[index]) || unorderedLine(lines[index]) || sourceLine(lines[index])) {
+      const ordered = orderedLine(lines[index]);
+      const list = document.createElement(ordered ? 'ol' : 'ul');
+      list.className = sourceLine(lines[index]) && !ordered && !unorderedLine(lines[index])
+        ? 'formatted-sources'
+        : '';
+      while (index < lines.length) {
+        const line = lines[index];
+        const isItem = ordered ? orderedLine(line) : unorderedLine(line) || sourceLine(line);
+        if (!isItem) break;
+        const item = document.createElement('li');
+        appendInlineMarkdown(item, line.replace(ordered
+          ? /^\s*\d+[.)]\s+/
+          : sourceLine(line) && !unorderedLine(line) ? /^\s*/ : /^\s*[-*+]\s+/, ''));
+        list.append(item);
+        index++;
+      }
+      container.append(list);
+      continue;
+    }
+
+    const paragraph = document.createElement('p');
+    const paragraphLines = [];
+    while (index < lines.length && lines[index].trim() && !specialLine(lines[index])) {
+      paragraphLines.push(lines[index]);
+      index++;
+    }
+    paragraphLines.forEach((line, lineIndex) => {
+      if (lineIndex) paragraph.append(document.createElement('br'));
+      const label = line.match(/^\s*(Tóm tắt|Gợi ý|Lưu ý trước khi học|Cách chuẩn bị|Nguồn tham khảo)\s*:\s*/i);
+      if (label) {
+        const strong = makeEl('strong', 'formatted-label', label[1] + ':');
+        paragraph.append(strong);
+        appendInlineMarkdown(paragraph, line.slice(label[0].length));
+      } else {
+        appendInlineMarkdown(paragraph, line);
+      }
+    });
+    container.append(paragraph);
+  }
+}
+
 async function loadSystemStatus() {
   const box = $('#sys-status');
   if (!box) return;
@@ -235,7 +338,7 @@ $('#ins-btn').addEventListener('click', async (e) => {
   $('#ins-out').textContent = 'Đang tổng hợp...';
   try {
     const d = await api('/analytics/summary?insights=1');
-    $('#ins-out').textContent = d.insights || 'AI chưa bật. Điền GEMINI_API_KEY, GROQ_API_KEY, ANTHROPIC_API_KEY hoặc chạy Ollama rồi thử lại.';
+    renderFormattedText($('#ins-out'), d.insights || 'AI chưa bật. Điền GEMINI_API_KEY, GROQ_API_KEY, ANTHROPIC_API_KEY hoặc chạy Ollama rồi thử lại.');
   } catch (err) {
     $('#ins-out').textContent = err.message;
   } finally {
@@ -262,7 +365,7 @@ async function ask(question, sentiment, overview) {
       method: 'POST',
       body: JSON.stringify({ question, topic: topicNow(), sentiment, overview, course_id: courseId || undefined }),
     });
-    $('#ans').textContent = d.answer;
+    renderFormattedText($('#ans'), d.answer);
     renderCites(d.citations);
     show($('#res-body'), true);
   } catch (e) {
@@ -418,12 +521,12 @@ $('#rec-btn').addEventListener('click', async () => {
         study_style: $('#rec-style')?.value || null,
       }),
     });
-    out.textContent = d.answer;
-    out.style.whiteSpace = 'pre-line';
+    let answer = d.answer || '';
     if (d.citations?.length) {
-      out.textContent += '\n\nNguồn tham khảo:\n' +
+      answer += '\n\nNguồn tham khảo:\n' +
         d.citations.map((c) => '[' + c.id + '] ' + (c.text || c.content)).join('\n');
     }
+    renderFormattedText(out, answer);
   } catch (err) {
     out.textContent = err.message;
   } finally {
