@@ -42,7 +42,7 @@ from src.config import (
     topic_equivalents,
 )
 from src.rag import generator, store
-from src.sentiment.classify import anonymize_text, check_sensitive, classify_one
+from src.sentiment.classify import anonymize_text, check_sensitive, classify_one, classify_local_base44
 
 app = Flask(__name__, static_folder=str(ROOT / 'web'), static_url_path='')
 app.wsgi_app = ProxyFix(app.wsgi_app, x_proto=1)
@@ -744,7 +744,10 @@ def import_feedbacks():
     redacted_total = 0
     overwrite = request.args.get('overwrite') == '1'
     seen_ids, seen_texts = set(), set()
-
+    existing = database.all_feedbacks()   # đọc kho một lần
+    existing_ids = {r['id'] for r in existing}
+    existing_texts = {' '.join(r['text'].lower().split()): r['id'] for r in existing}
+    
     for idx, raw in enumerate(reader, start=2):
         text = (raw.get('content') or raw.get('text') or '').strip()
         if len(text.split()) < 3:
@@ -756,7 +759,7 @@ def import_feedbacks():
         if len(cleaned) > MAX_LEN:
             skipped.append({'row': idx, 'reason': 'Nội dung quá %d ký tự' % MAX_LEN})
             continue
-        duplicate = database.find_by_text(cleaned)
+        duplicate = existing_texts.get(normalized)
         if normalized in seen_texts or (duplicate and not (overwrite and duplicate == (raw.get('feedback_id') or raw.get('id') or '').strip())):
             skipped.append({'row': idx, 'reason': 'Trùng nội dung trong kho'})
             continue
@@ -765,7 +768,7 @@ def import_feedbacks():
         if item_id in seen_ids:
             skipped.append({'row': idx, 'reason': 'Trùng mã trong tệp (' + item_id + ')'})
             continue
-        if not overwrite and database.get_feedback(item_id):
+        if not overwrite and item_id in existing_ids:
             skipped.append({'row': idx, 'reason': 'Mã đã có trong kho (' + item_id + ')'})
             continue
         seen_ids.add(item_id)
@@ -775,7 +778,7 @@ def import_feedbacks():
         if raw_topic in ALL_TOPICS and raw_sent in SENTS:
             sent, topic = raw_sent, raw_topic
         else:
-            auto_sent, auto_topic = classify_one(cleaned, schema='base44')
+            auto_sent, auto_topic = classify_local_base44(cleaned)
             sent = raw_sent if raw_sent in SENTS else auto_sent
             topic = raw_topic if raw_topic in ALL_TOPICS else auto_topic
 

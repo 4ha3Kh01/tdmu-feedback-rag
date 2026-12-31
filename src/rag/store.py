@@ -97,8 +97,9 @@ def upsert_many(rows, batch=500, embedder=None, actor=None, persist=True):
     from src import database
     database.init_db()
     if actor:
-        for r in rows:
-            database.upsert_feedback(r, actor=actor)
+        with database.connect():   # ghi tất cả trong một lần
+            for r in rows:
+                database.upsert_feedback(r, actor=actor, batch=True)
     else:
         database.sync_feedback(rows, replace=True)
 

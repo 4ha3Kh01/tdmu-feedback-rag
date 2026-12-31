@@ -138,9 +138,10 @@ def _feedback_tuple(row, now):
     )
 
 
-def upsert_feedback(row, actor='system'):
+def upsert_feedback(row, actor='system', batch=False):
     db = connect()
-    init_db()
+    if not batch:
+        init_db()
     now = _utcnow()
     existing = db.execute('SELECT * FROM feedback WHERE id = ?', (row['id'],)).fetchone()
     db.execute("""
@@ -172,7 +173,8 @@ def upsert_feedback(row, actor='system'):
          None if existing is None else json.dumps(dict(existing), ensure_ascii=False),
          json.dumps(dict(row), ensure_ascii=False), actor, now),
     )
-    db.commit()
+    if not batch:
+        db.commit()
 
 
 def sync_feedback(rows, replace=False):
